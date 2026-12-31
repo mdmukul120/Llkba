@@ -3,84 +3,179 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0d16" />
-    <meta name="description" content="বাংলা লেখা থেকে ৩০টি কণ্ঠে ভয়েস তৈরি করুন।" />
-    <meta property="og:title" content="VoiceZ · বাংলা লেখা থেকে ভয়েস" />
-    <meta property="og:description" content="বাংলা লেখা থেকে ৩০টি কণ্ঠে ভয়েস তৈরি করুন।" />
+    <meta name="theme-color" content="#07080f" />
+    <meta name="description" content="বাংলা লেখা থেকে ৩০টি কণ্ঠে ভয়েস তৈরি করুন এবং নিজের কণ্ঠ ক্লোন করুন।" />
+    <meta property="og:title" content="VoiceZ Pro · বাংলা ভয়েস ও কণ্ঠ ক্লোন" />
+    <meta property="og:description" content="বাংলা লেখা থেকে ৩০ কণ্ঠে ভয়েস, আর নিজের কণ্ঠ ক্লোন করার সুবিধা।" />
     <meta property="og:type" content="website" />
-    <title>VoiceZ · বাংলা লেখা থেকে ভয়েস</title>
+    <title>VoiceZ Pro · বাংলা ভয়েস ও কণ্ঠ ক্লোন</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
     <header class="topbar">
-      <div class="brand"><span class="logo">▶</span> VoiceZ</div>
-      <a class="ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">API key নিন ↗</a>
+      <div class="brand"><span class="logo">▶</span><span>VoiceZ</span><span class="pro">PRO</span></div>
+      <nav class="navlinks">
+        <a href="#studio">স্টুডিও</a>
+        <a href="#clone">কণ্ঠ ক্লোন</a>
+        <a href="#features">ফিচার</a>
+      </nav>
     </header>
 
     <main class="wrap">
       <section class="hero">
-        <h1>যা লিখবেন, তা-ই শোনাবে</h1>
-        <p>বাংলা লেখা লিখুন, একটি কণ্ঠ বেছে নিন, তারপর ভয়েস তৈরি করুন। ৩০টি কণ্ঠের মধ্যে থেকে বেছে নিতে পারবেন।</p>
+        <span class="eyebrow">বাংলা · AI ভয়েস স্টুডিও</span>
+        <h1>যা লিখবেন, <span class="grad">তা-ই শোনাবে</span></h1>
+        <p>বাংলা লেখাকে ৩০টি প্রিমিয়াম কণ্ঠে রূপ দিন, অথবা নিজের কণ্ঠ ক্লোন করে নিজের মতো করে শুনুন।</p>
+        <div class="hero-stats">
+          <div><b>৩০</b><span>স্টক কণ্ঠ</span></div>
+          <div><b>১৫০০</b><span>অক্ষর / বার</span></div>
+          <div><b>MP3 · WAV</b><span>ডাউনলোড</span></div>
+        </div>
       </section>
 
-      <section class="card">
-        <label class="field">
-          <span class="label">আপনার Google AI Studio API key</span>
-          <div class="row">
-            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
-            <button id="toggleKey" class="ghost small" type="button">দেখান</button>
+      <!-- API keys -->
+      <section class="card keys">
+        <div class="card-head">
+          <h2>API কী</h2>
+          <span class="muted small">কী শুধু আপনার ব্রাউজারে থাকে, সার্ভারে সংরক্ষণ হয় না</span>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span class="label">Google AI Studio key <em>(স্টক কণ্ঠ)</em></span>
+            <div class="row">
+              <input id="geminiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+              <button class="ghost small" data-toggle="geminiKey" type="button">দেখান</button>
+            </div>
+            <a class="hint-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">কী তৈরি করুন ↗</a>
+          </label>
+          <label class="field">
+            <span class="label">ElevenLabs key <em>(কণ্ঠ ক্লোন ও প্রিমিয়াম)</em></span>
+            <div class="row">
+              <input id="elevenKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…" />
+              <button class="ghost small" data-toggle="elevenKey" type="button">দেখান</button>
+            </div>
+            <a class="hint-link" href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noreferrer">কী তৈরি করুন ↗</a>
+          </label>
+        </div>
+        <div class="row end">
+          <button id="forgetKeys" class="link" type="button">সব কী মুছে ফেলুন</button>
+        </div>
+      </section>
+
+      <!-- Studio -->
+      <section id="studio" class="card studio">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="stock" type="button" role="tab">স্টক কণ্ঠ</button>
+          <button class="tab" data-mode="clone" type="button" role="tab">আমার কণ্ঠ <span class="pill">Pro</span></button>
+        </div>
+
+        <!-- stock voices -->
+        <div id="pane-stock" class="pane">
+          <div class="row between">
+            <span class="label">কণ্ঠ নির্বাচন</span>
+            <div class="seg" role="group" aria-label="লিঙ্গ ফিল্টার">
+              <button class="seg-btn active" data-gender="all" type="button">সব</button>
+              <button class="seg-btn" data-gender="f" type="button">নারী</button>
+              <button class="seg-btn" data-gender="m" type="button">পুরুষ</button>
+            </div>
           </div>
-          <small class="hint">কী আপনার ব্রাউজারে থাকবে এবং শুধু ভয়েস তৈরির সময় পাঠানো হবে। আমরা কী সংরক্ষণ করি না।
-            <button id="forgetKey" class="link" type="button">মুছে ফেলুন</button></small>
-        </label>
+          <div id="voices" class="voices" role="radiogroup" aria-label="কণ্ঠ নির্বাচন"></div>
+          <label class="field">
+            <span class="label">আবেগ / ধরন <em>(ঐচ্ছিক)</em></span>
+            <input id="style" type="text" maxlength="200" placeholder="যেমন: শান্ত ও ধীর গতিতে, উৎসাহ নিয়ে" />
+          </label>
+        </div>
+
+        <!-- clone -->
+        <div id="pane-clone" class="pane" hidden>
+          <div class="clone-grid">
+            <div class="subcard">
+              <h3>নতুন কণ্ঠ ক্লোন করুন</h3>
+              <p class="muted small">স্পষ্ট ও একক কণ্ঠের অডিও দিন (আদর্শ: ১-৩ মিনিট, শান্ত পরিবেশ)। ফাইল সর্বোচ্চ ৩ MB।</p>
+              <label class="field">
+                <span class="label">কণ্ঠের নাম</span>
+                <input id="cloneName" type="text" maxlength="60" placeholder="যেমন: আমার কণ্ঠ" />
+              </label>
+              <label class="drop" id="dropzone">
+                <input id="cloneFile" type="file" accept="audio/*" hidden />
+                <span class="drop-icon">⬆</span>
+                <span id="fileLabel">অডিও ফাইল বাছাই করুন (mp3, wav, m4a, ogg)</span>
+              </label>
+              <label class="consent">
+                <input id="consent" type="checkbox" />
+                <span>এটি আমার নিজের কণ্ঠ, অথবা কণ্ঠের মালিকের স্পষ্ট অনুমতি আমার আছে। অন্যের কণ্ঠ অনুমতি ছাড়া ক্লোন করা নিষিদ্ধ।</span>
+              </label>
+              <button id="cloneBtn" class="primary" type="button">কণ্ঠ ক্লোন করুন</button>
+            </div>
+
+            <div class="subcard">
+              <h3>আমার কণ্ঠসমূহ</h3>
+              <div id="cloneList" class="clone-list"></div>
+              <div class="sliders">
+                <label class="slider"><span>স্থিতিশীলতা <b id="v-stability">50%</b></span><input id="stability" type="range" min="0" max="100" value="50" /></label>
+                <label class="slider"><span>মূল কণ্ঠের মিল <b id="v-similarity">75%</b></span><input id="similarity" type="range" min="0" max="100" value="75" /></label>
+                <label class="slider"><span>অভিব্যক্তি (style) <b id="v-style">0%</b></span><input id="style2" type="range" min="0" max="100" value="0" /></label>
+                <label class="consent small-gap"><input id="boost" type="checkbox" checked /><span>স্পিকার বুস্ট (কণ্ঠের স্পষ্টতা বাড়ান)</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
 
         <label class="field">
           <span class="label">লেখা <span id="count" class="count">0 / 1500</span></span>
-          <textarea id="text" rows="7" maxlength="1500" placeholder="এখানে বাংলা লেখা লিখুন…">আমার নাম VoiceZ। বাংলা লেখাকে স্বাভাবিক কণ্ঠে রূপান্তর করা আমাদের কাজ।</textarea>
+          <textarea id="text" rows="6" maxlength="1500" placeholder="এখানে বাংলা লেখা লিখুন…">আমার নাম VoiceZ। বাংলা লেখাকে স্বাভাবিক ও প্রাণবন্ত কণ্ঠে রূপান্তর করা আমাদের কাজ।</textarea>
         </label>
-
-        <label class="field">
-          <span class="label">কণ্ঠের ধরন / আবেগ <small>(ঐচ্ছিক)</small></span>
-          <input id="style" type="text" maxlength="200" placeholder="যেমন: শান্ত ও ধীর গতিতে" />
-        </label>
-
-        <div class="field">
-          <span class="label">কণ্ঠ নির্বাচন</span>
-          <div class="tabs" role="tablist">
-            <button class="tab active" data-gender="all" type="button" role="tab">সব</button>
-            <button class="tab" data-gender="f" type="button" role="tab">নারী</button>
-            <button class="tab" data-gender="m" type="button" role="tab">পুরুষ</button>
-          </div>
-          <div id="voices" class="voices" role="radiogroup" aria-label="কণ্ঠ নির্বাচন"></div>
-        </div>
 
         <div class="actions">
-          <button id="generate" class="primary" type="button">ভয়েস তৈরি করুন</button>
+          <button id="generate" class="primary big" type="button">ভয়েস তৈরি করুন</button>
           <span id="status" class="status" role="status" aria-live="polite"></span>
         </div>
 
         <div id="result" class="result" hidden>
-          <audio id="player" controls preload="auto"></audio>
-          <div class="row">
-            <a id="download" class="ghost small" download="voicez.wav">WAV ডাউনলোড</a>
+          <div class="result-head">
+            <span id="resultTitle" class="label">সর্বশেষ ভয়েস</span>
+            <a id="download" class="ghost small" download="voicez.mp3">ডাউনলোড</a>
           </div>
+          <audio id="player" controls preload="auto"></audio>
+        </div>
+
+        <div id="historyWrap" class="history" hidden>
+          <h3>হিস্ট্রি <span class="muted small">(এই সেশনে)</span></h3>
+          <ul id="history"></ul>
         </div>
       </section>
 
-      <section class="faq">
+      <section id="features" class="features">
+        <h2>কেন VoiceZ Pro</h2>
+        <div class="feat-grid">
+          <article class="feat"><span>🎙️</span><h4>৩০ প্রিমিয়াম কণ্ঠ</h4><p>নারী ও পুরুষ কণ্ঠ, প্রতিটির নিজস্ব ধরন।</p></article>
+          <article class="feat"><span>🧬</span><h4>নিজের কণ্ঠ ক্লোন</h4><p>একটি নমুনা অডিও থেকে নিজের কণ্ঠের ডিজিটাল রূপ।</p></article>
+          <article class="feat"><span>🎚️</span><h4>সূক্ষ্ম নিয়ন্ত্রণ</h4><p>স্থিতিশীলতা, মিল ও অভিব্যক্তি আপনার মতো সাজান।</p></article>
+          <article class="feat"><span>⬇️</span><h4>MP3 / WAV ডাউনলোড</h4><p>তৈরি অডিও সরাসরি সংরক্ষণ করুন।</p></article>
+          <article class="feat"><span>🔒</span><h4>আপনার কী, আপনার নিয়ন্ত্রণ</h4><p>API কী সার্ভারে জমা থাকে না।</p></article>
+          <article class="feat"><span>⚡</span><h4>দ্রুত ও হালকা</h4><p>কোনো ইনস্টল ছাড়াই ব্রাউজারে চলে।</p></article>
+        </div>
+      </section>
+
+      <section class="faq card">
         <h2>কীভাবে ব্যবহার করবেন</h2>
         <ol>
-          <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>-তে Gmail দিয়ে ঢুকে “Create API key” চাপুন।</li>
-          <li>কীটি উপরের ঘরে বসান, লেখা লিখুন ও কণ্ঠ বেছে নিন।</li>
-          <li>“ভয়েস তৈরি করুন” চাপুন। শেষ হলে শুনতে বা ডাউনলোড করতে পারবেন।</li>
+          <li><b>স্টক কণ্ঠ:</b> Google AI Studio key বসান → কণ্ঠ বেছে নিন → লেখা লিখে “ভয়েস তৈরি করুন” চাপুন।</li>
+          <li><b>কণ্ঠ ক্লোন:</b> ElevenLabs key বসান → “আমার কণ্ঠ” ট্যাবে নমুনা অডিও দিন ও সম্মতি দিন → ক্লোন করুন → ক্লোন বেছে নিয়ে লিখুন।</li>
+          <li>ক্লোন করা কণ্ঠ আপনার ElevenLabs অ্যাকাউন্টে থাকে; চাইলে “মুছুন” চেপে সরিয়ে ফেলতে পারবেন।</li>
         </ol>
       </section>
     </main>
 
-    <footer class="footer">VoiceZ · বাংলা টেক্সট-টু-স্পিচ</footer>
+    <footer class="footer">VoiceZ Pro · বাংলা টেক্সট-টু-স্পিচ ও কণ্ঠ ক্লোন</footer>
     <script src="/app.js" defer></script>
   </body>
 </html>
