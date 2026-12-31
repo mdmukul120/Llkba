@@ -43,6 +43,10 @@ on:
         description: "সার্ভারে ফোল্ডার (FTP root থেকে)"
         required: false
         default: "public_html/data"
+      only_log_file:
+        description: "true হলে শুধু promo_open_log.php (নতুন কাউন্টার ফাইল) আপলোড হবে"
+        required: false
+        default: "false"
 
 permissions:
   contents: read
@@ -160,6 +164,10 @@ jobs:
         run: |
           echo "--- promo_open_log.php (ভুল secret) আশা করি HTTP 401 JSON, 404 নয় ---"
           curl -sS -m 20 -w "\nHTTP:%{http_code}\n" "$BASE_URL/data/promo_open_log.php?action=stats&secret=__probe_wrong__" || true
+          if [ "$ONLY_LOG_FILE" = "true" ]; then
+            echo "Single-file mode: promo_admin.html যাচাই করা হবে না।"
+            exit 0
+          fi
           echo "--- promo_admin.html নতুন ভার্সন? ---"
           if curl -sS -m 20 "$BASE_URL/data/promo_admin.html" | grep -qi "Open Tracking"; then
             echo "VERIFIED: promo_admin.html updated (Open Tracking found) on $TARGET_DOMAIN"
