@@ -39,6 +39,8 @@ $expectedSecret = '';
 
 if (PROMO_TOGGLE_SECRET !== '') {
     $expectedSecret = PROMO_TOGGLE_SECRET;
+} elseif (($envSecret = ($_SERVER['PROMO_SECRET'] ?? $_ENV['PROMO_SECRET'] ?? getenv('PROMO_SECRET'))) && is_string($envSecret) && $envSecret !== '') {
+    $expectedSecret = $envSecret; // Vercel / server environment variable
 } else {
     $configFile = __DIR__ . '/config.php';
     if (is_file($configFile)) {
