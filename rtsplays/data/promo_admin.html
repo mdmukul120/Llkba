@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Promo Toggle">
+<title>🏏 Cricfy — Promo Toggle</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#16233a; --line:#334155;
+    --text:#f1f5f9; --muted:#94a3b8; --gold:#eab308; --green:#22c55e; --red:#ef4444;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,#0f172a,#0b1120); color:var(--text);
+    min-height:100vh; padding:18px 14px 40px;
+  }
+  .wrap{max-width:480px; margin:0 auto}
+  h1{font-size:22px; margin:6px 0 4px}
+  .sub{color:var(--muted); font-size:13.5px; margin:0 0 18px; line-height:1.5}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:18px; margin-bottom:14px;
+  }
+  .status-line{font-size:14px; color:var(--muted); min-height:20px; margin:0 0 14px}
+  .status-line.ok{color:#4ade80}
+  .status-line.err{color:#f87171}
+  #toggleBtn{
+    width:100%; border:none; cursor:pointer; border-radius:14px;
+    padding:20px 16px; font-size:19px; font-weight:800; letter-spacing:.5px;
+    background:#334155; color:var(--text); transition:all .2s;
+  }
+  #toggleBtn.on{background:linear-gradient(90deg,#b45309,var(--gold)); color:#111827}
+  #toggleBtn:disabled{opacity:.45; cursor:not-allowed}
+  #toggleBtn:active:not(:disabled){transform:scale(.985)}
+  .pill{
+    display:inline-block; padding:3px 12px; border-radius:999px; font-size:12px; font-weight:700;
+    background:#334155; color:var(--muted); margin-left:8px; vertical-align:middle;
+  }
+  .pill.on{background:#14532d; color:#4ade80}
+  .pill.off{background:#450a0a; color:#f87171}
+  h2{font-size:15px; margin:2px 0 12px; display:flex; align-items:center; justify-content:space-between}
+  .stats-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:6px}
+  .stat{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px 8px; text-align:center}
+  .stat .num{font-size:24px; font-weight:800; color:var(--gold); line-height:1.1}
+  .stat .lbl{font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:.4px}
+  .stat.wide{grid-column:span 3; text-align:left}
+  .stat.wide .num{font-size:15px; color:var(--text); font-weight:600}
+  .btn-small{
+    background:#334155; color:var(--text); border:1px solid var(--line); cursor:pointer;
+    border-radius:10px; padding:7px 14px; font-size:13px; font-weight:600;
+  }
+  .btn-small:active{transform:scale(.97)}
+  #historyList{list-style:none; margin:10px 0 0; padding:0; max-height:260px; overflow:auto}
+  #historyList li{
+    padding:9px 10px; border:1px solid var(--line); border-radius:10px; margin-bottom:8px;
+    background:var(--card2); font-size:12.5px; line-height:1.55;
+  }
+  #historyList .t{font-weight:700; color:var(--text)}
+  #historyList .m{color:var(--muted)}
+  label{display:block; font-size:12.5px; color:var(--muted); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.4px}
+  input{
+    width:100%; background:#0b1120; border:1px solid var(--line); border-radius:10px;
+    color:var(--text); padding:12px; font-size:15px; outline:none;
+  }
+  input:focus{border-color:var(--gold)}
+  #saveBtn{
+    width:100%; margin-top:16px; background:var(--gold); color:#111827; border:none; cursor:pointer;
+    border-radius:12px; padding:14px; font-size:15px; font-weight:800;
+  }
+  #saveBtn:active{transform:scale(.985)}
+  .note{font-size:12px; color:var(--muted); margin-top:10px; line-height:1.5}
+  details.card summary{cursor:pointer; font-weight:700; font-size:15px}
+  .empty{color:var(--muted); font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🏏 Cricfy — Promo Toggle</h1>
+  <p class="sub">Bade match pe ON karo. Mod/old users ko promo video, genuine app normal.</p>
+
+  <div class="card">
+    <p class="status-line" id="statusText">—Checking…</p>
+    <button id="toggleBtn" disabled>Promo OFF hai</button>
+  </div>
+
+  <div class="card">
+    <h2>📊 Open Tracking
+      <button class="btn-small" id="refreshStatsBtn" type="button">↻ Refresh</button>
+    </h2>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num" id="totalOpens">–</div>
+        <div class="lbl">মোট ওপেন</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="lastOpen" style="font-size:13px; padding-top:6px">–</div>
+        <div class="lbl">শেষ ওপেন</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="firstOpen" style="font-size:13px; padding-top:6px">–</div>
+        <div class="lbl">প্রথম ওপেন</div>
+      </div>
+    </div>
+    <ul id="historyList"></ul>
+    <p class="empty" id="historyEmpty" style="display:none">Abhi tak koi record nahi hai.</p>
+    <p class="note">Secret sahi hone par hi page open count hota hai aur record save hota hai.</p>
+  </div>
+
+  <details class="card" id="settingsBox">
+    <summary>⚙️ Settings</summary>
+    <label for="toggleUrl">Toggle URL</label>
+    <input id="toggleUrl" type="url" autocomplete="off" spellcheck="false">
+    <label for="secretInput">Secret</label>
+    <input id="secretInput" type="password" autocomplete="off">
+    <button id="saveBtn" type="button">Save &amp; Refresh</button>
+    <p class="note">Add to Home Screen → ek tap ka button ban jayega.<br>
+    Tip: URL me <code>?secret=আপনার_সিক্রেট</code> diye open korle auto-login hoye jabe.</p>
+  </details>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_TOGGLE_URL = "promo_toggle.php"; // পেজের একই ফোল্ডারের relative path — যেকোনো ডোমেইনে (rtsplays.com / infobd.buzz) কাজ করে
+  var LS_URL = "promo_toggle_url";
+  var LS_SECRET = "promo_secret";
+
+  var statusText = document.getElementById("statusText");
+  var toggleBtn = document.getElementById("toggleBtn");
+  var toggleUrlInput = document.getElementById("toggleUrl");
+  var secretInput = document.getElementById("secretInput");
+  var totalOpensEl = document.getElementById("totalOpens");
+  var lastOpenEl = document.getElementById("lastOpen");
+  var firstOpenEl = document.getElementById("firstOpen");
+  var historyListEl = document.getElementById("historyList");
+  var historyEmptyEl = document.getElementById("historyEmpty");
+
+  var promoOn = false;
+  var openLoggedThisLoad = false; // একই লোডে ডাবল কাউন্ট না হওয়ার জন্য
+
+  function getToggleUrl() {
+    return (localStorage.getItem(LS_URL) || DEFAULT_TOGGLE_URL).trim();
+  }
+  function getSecret() {
+    return (localStorage.getItem(LS_SECRET) || "").trim();
+  }
+
+  // Toggle URL থেকে একই ফোল্ডারের promo_open_log.php এর ঠিকানা বানানো
+  function getLogUrl() {
+    var url = getToggleUrl();
+    if (/promo_toggle\.php(\?.*)?$/.test(url)) {
+      return url.replace(/promo_toggle\.php(\?.*)?$/, "promo_open_log.php");
+    }
+    var slash = url.lastIndexOf("/");
+    return (slash >= 0 ? url.substring(0, slash + 1) : "") + "promo_open_log.php";
+  }
+
+  function setStatus(msg, kind) {
+    statusText.textContent = msg;
+    statusText.className = "status-line" + (kind ? " " + kind : "");
+  }
+
+  function renderToggle() {
+    toggleBtn.textContent = promoOn ? "🟢 Promo ON hai — tap karke OFF karo" : "🔴 Promo OFF hai — tap karke ON karo";
+    toggleBtn.classList.toggle("on", promoOn);
+    toggleBtn.disabled = !getSecret();
+  }
+
+  function fmtTime(iso) {
+    if (!iso) return "–";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return d.toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function maskSecret(s) {
+    if (!s) return "–";
+    if (s.length <= 4) return "••••";
+    return s.substring(0, 2) + "••••" + s.substring(s.length - 2);
+  }
+
+  function renderStats(data) {
+    if (!data) return;
+    totalOpensEl.textContent = (data.total_opens != null ? data.total_opens : "–");
+    lastOpenEl.textContent = fmtTime(data.last_open);
+    firstOpenEl.textContent = fmtTime(data.first_open);
+
+    var opens = data.opens || [];
+    historyListEl.innerHTML = "";
+    historyEmptyEl.style.display = opens.length ? "none" : "block";
+    opens.forEach(function (rec) {
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<div class="t">' + fmtTime(rec.time) + "</div>" +
+        '<div class="m">Secret: ' + escapeHtml(maskSecret(rec.secret)) +
+        (rec.ip ? " · IP: " + escapeHtml(rec.ip) : "") + "</div>";
+      historyListEl.appendChild(li);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function apiGet(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: "HTTP " + r.status }; })
+        .then(function (j) { j.__httpStatus = r.status; return j; });
+    });
+  }
+
+  function logOpen() {
+    if (openLoggedThisLoad || !getSecret()) return Promise.resolve(null);
+    openLoggedThisLoad = true;
+    return apiGet(getLogUrl() + "?action=log&secret=" + encodeURIComponent(getSecret()))
+      .catch(function () { return null; });
+  }
+
+  function loadStats() {
+    if (!getSecret()) return Promise.resolve(null);
+    return apiGet(getLogUrl() + "?action=stats&secret=" + encodeURIComponent(getSecret()))
+      .then(function (data) {
+        if (data && data.ok) renderStats(data);
+        return data;
+      })
+      .catch(function () { return null; });
+  }
+
+  function refreshStatus(countThisOpen) {
+    var secret = getSecret();
+    if (!secret) {
+      setStatus("Pehle Secret daalo (Settings).", "err");
+      renderToggle();
+      return Promise.resolve();
+    }
+    setStatus("—Checking…");
+    return apiGet(getToggleUrl() + "?k=" + encodeURIComponent(secret) + "&action=status")
+      .then(function (data) {
+        if (!data || !data.ok) {
+          toggleBtn.disabled = true;
+          setStatus("❌ " + ((data && data.error) || "Secret galat hai ya server error."), "err");
+          return null;
+        }
+        promoOn = !!data.promo_on;
+        renderToggle();
+        setStatus(promoOn ? "Promo ON hai — bade match pe sahi hai." : "Promo OFF hai — genuine app normal rahega.", "ok");
+        return data;
+      })
+      .then(function (data) {
+        if (!data) return null;
+        if (countThisOpen) {
+          // সিক্রেট ঠিক আছে নিশ্চিত হয়ে তবেই এই ওপেনটা কাউন্ট করো
+          return logOpen();
+        }
+        return null;
+      })
+      .then(function () { return loadStats(); })
+      .catch(function () {
+        toggleBtn.disabled = true;
+        setStatus("❌ Server se connect nahi ho raha. Internet / Toggle URL check karo.", "err");
+      });
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    var secret = getSecret();
+    if (!secret) return;
+    toggleBtn.disabled = true;
+    setStatus("—Update ho raha hai…");
+    apiGet(getToggleUrl() + "?k=" + encodeURIComponent(secret) + "&action=toggle")
+      .then(function (data) {
+        if (!data || !data.ok) {
+          setStatus("❌ " + ((data && data.error) || "Update fail hua."), "err");
+          renderToggle();
+          return;
+        }
+        promoOn = !!data.promo_on;
+        renderToggle();
+        setStatus(promoOn ? "Promo ON kar diya ✅" : "Promo OFF kar diya ✅", "ok");
+      })
+      .catch(function () {
+        setStatus("❌ Server se connect nahi ho raha.", "err");
+        renderToggle();
+      });
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", function () {
+    var url = toggleUrlInput.value.trim();
+    var secret = secretInput.value.trim();
+    if (url) localStorage.setItem(LS_URL, url);
+    if (secret) localStorage.setItem(LS_SECRET, secret);
+    openLoggedThisLoad = false; // নতুন সিক্রেটে আবার কাউন্ট হবে
+    refreshStatus(true);
+  });
+
+  document.getElementById("refreshStatsBtn").addEventListener("click", function () {
+    if (!getSecret()) {
+      setStatus("Pehle Secret daalo (Settings).", "err");
+      return;
+    }
+    loadStats();
+  });
+
+  // URL থেকে ?secret= / ?k= এলে সেটাই সিক্রেট হিসেবে নাও (সিক্রেট দিয়ে ওপেন)
+  var params = new URLSearchParams(window.location.search);
+  var urlSecret = params.get("secret") || params.get("k");
+  if (urlSecret) {
+    localStorage.setItem(LS_SECRET, urlSecret);
+    // সিক্রেটটা URL বার থেকে সরিয়ে ফেলো (স্ক্রিনশট/হিস্টোরিতে না দেখানোর জন্য)
+    var cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+
+  toggleUrlInput.value = getToggleUrl();
+  secretInput.value = getSecret();
+  renderToggle();
+  refreshStatus(true); // পেজ ওপেন হলেই: স্ট্যাটাস চেক + (সিক্রেট ঠিক থাকলে) কাউন্ট
+})();
+</script>
+</body>
+</html>

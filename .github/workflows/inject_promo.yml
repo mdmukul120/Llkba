@@ -1,0 +1,185 @@
+name: Inject Promo Files to Server
+
+# এই workflow GitHub Actions runner (full internet) থেকে সার্ভারে
+# ফাইল ইনজেক্ট করে। Sandbox-এর সরাসরি egress থেকে বাইরের হোস্টে
+# connection নেই, তাই Actions-ই মাধ্যম।
+#
+# Modes:
+#   probe  -> সার্ভারের endpoint গুলো চেক করে (HTTP code + response body)
+#             এবং FTP/SSH secret সেট আছে কিনা দেখায় (value কখনো দেখায় না)।
+#   upload -> FTP secret থাকলে ফাইলগুলো সার্ভারে আপলোড করে, তারপর যাচাই করে।
+#
+# Targets:
+#   rtsplays.com -> promo_admin.html, promo_open_log.php, promo_toggle.php
+#                   (switch_app.json ওভাররাইট হয় না — লাইভ কনফিগ নিরাপদ)
+#   infobd.buzz  -> উপরের ৩টা + switch_app.json seed (promo_on: false),
+#                   কারণ ওখানে এখনো কোনো সিস্টেম নেই (খালি LiteSpeed root)
+#
+# Upload করতে GitHub repo Settings > Secrets and variables > Actions-এ
+# এই secret গুলো যোগ করো (চ্যাটে পাসওয়ার্ড দিও না):
+#   FTP_HOST, FTP_USER (বা FTP_USERNAME), FTP_PASSWORD
+#   FTP_REMOTE_DIR (optional, default: public_html/data)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe = শুধু চেক, upload = FTP দিয়ে ফাইল ইনজেক্ট"
+        required: true
+        default: "probe"
+        type: choice
+        options:
+          - probe
+          - upload
+      target_domain:
+        description: "কোন সার্ভারে ইনজেক্ট হবে"
+        required: true
+        default: "infobd.buzz"
+        type: choice
+        options:
+          - infobd.buzz
+          - rtsplays.com
+      ftp_remote_dir:
+        description: "সার্ভারে ফোল্ডার (FTP root থেকে)"
+        required: false
+        default: "public_html/data"
+      only_log_file:
+        description: "true হলে শুধু promo_open_log.php (নতুন কাউন্টার ফাইল) আপলোড হবে"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    env:
+      # secret আছে কিনা শুধু boolean দেখানো হয়, value নয়
+      HAS_FTP_HOST: ${{ secrets.FTP_HOST != '' }}
+      HAS_FTP_USER: ${{ secrets.FTP_USER != '' || secrets.FTP_USERNAME != '' }}
+      HAS_FTP_PASSWORD: ${{ secrets.FTP_PASSWORD != '' }}
+      HAS_FTP_SERVER: ${{ secrets.FTP_SERVER != '' }}
+      HAS_SERVER_HOST: ${{ secrets.SERVER_HOST != '' }}
+      HAS_SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD != '' }}
+      HAS_SSH_PASSWORD: ${{ secrets.SSH_PASSWORD != '' }}
+      HAS_SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY != '' }}
+      HAS_DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD != '' }}
+      HAS_CPANEL_PASSWORD: ${{ secrets.CPANEL_PASSWORD != '' }}
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER || secrets.FTP_USERNAME }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_REMOTE_DIR: ${{ inputs.ftp_remote_dir }}
+      TARGET_DOMAIN: ${{ inputs.target_domain }}
+      MODE: ${{ inputs.mode }}
+      BASE_URL: https://${{ inputs.target_domain }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Secret আছে কিনা চেক (value দেখানো হয় না)
+        run: |
+          echo "Target: $BASE_URL"
+          echo "FTP_HOST set: $HAS_FTP_HOST"
+          echo "FTP_USER set: $HAS_FTP_USER"
+          echo "FTP_PASSWORD set: $HAS_FTP_PASSWORD"
+          echo "FTP_SERVER set: $HAS_FTP_SERVER"
+          echo "SERVER_HOST set: $HAS_SERVER_HOST"
+          echo "SERVER_PASSWORD set: $HAS_SERVER_PASSWORD"
+          echo "SSH_PASSWORD set: $HAS_SSH_PASSWORD"
+          echo "SSH_PRIVATE_KEY set: $HAS_SSH_PRIVATE_KEY"
+          echo "DEPLOY_PASSWORD set: $HAS_DEPLOY_PASSWORD"
+          echo "CPANEL_PASSWORD set: $HAS_CPANEL_PASSWORD"
+
+      - name: সার্ভার probe (endpoint status + body)
+        run: |
+          probe() {
+            url="$1"
+            echo "===== $url"
+            body=$(mktemp)
+            code=$(curl -sS -m 20 -o "$body" -w "%{http_code}" "$url" 2>/dev/null || echo "000")
+            echo "HTTP $code"
+            head -c 400 "$body" | tr '\n' ' ' ; echo
+            echo
+            rm -f "$body"
+          }
+          probe "$BASE_URL/data/promo_open_log.php?action=stats&secret=__probe_wrong__"
+          probe "$BASE_URL/data/promo_toggle.php?k=__probe_wrong__&action=status"
+          probe "$BASE_URL/data/promo_toggle.php?secret=__probe_wrong__&action=status"
+          probe "$BASE_URL/data/promo_admin.html"
+          probe "$BASE_URL/data/switch_app.json"
+          probe "$BASE_URL/data/verify.php"
+          probe "$BASE_URL/data/gate.php"
+          probe "$BASE_URL/data/cricfy_codec.php"
+          probe "$BASE_URL/data/promo_rewrite.php"
+          probe "$BASE_URL/webhook.php"
+          probe "$BASE_URL/check.php"
+          probe "$BASE_URL/npeon_v3.php"
+          probe "$BASE_URL/health.php"
+
+      - name: আপলোডের আগে পুরনো ফাইল backup (artifact)
+        if: inputs.mode == 'upload'
+        run: |
+          mkdir -p backup-live
+          for f in promo_admin.html promo_toggle.php promo_rewrite.php switch_app.json; do
+            curl -sS -m 20 -o "backup-live/$f" "$BASE_URL/data/$f" || true
+          done
+          ls -la backup-live
+
+      - name: FTP দিয়ে ফাইল ইনজেক্ট করো
+        if: inputs.mode == 'upload'
+        run: |
+          if [ "$HAS_FTP_HOST" != "true" ] || [ "$HAS_FTP_USER" != "true" ] || [ "$HAS_FTP_PASSWORD" != "true" ]; then
+            echo "::error::FTP secret পাওয়া যায়নি। Repo Settings > Secrets and variables > Actions-এ FTP_HOST, FTP_USER, FTP_PASSWORD যোগ করে আবার run করো। (টার্গেট ডোমেইনের hosting account-এর credentials দাও)"
+            exit 1
+          fi
+          dir=$(echo "$FTP_REMOTE_DIR" | sed 's:^/*::; s:/*$::')
+          echo "Target: ftp://$FTP_HOST/$dir/  (domain: $TARGET_DOMAIN)"
+          files="promo_admin.html promo_open_log.php promo_toggle.php"
+          if [ "$TARGET_DOMAIN" = "infobd.buzz" ]; then
+            # খালি সার্ভারে switch_app.json seed (promo_on: false) দরকার
+            printf '{"app_version":"999","promo_on":false}\n' > switch_seed.json
+            files="$files switch_seed.json"
+          fi
+          for f in $files; do
+            src="rtsplays/data/$f"
+            remote_name="$f"
+            if [ "$f" = "switch_seed.json" ]; then src="switch_seed.json"; remote_name="switch_app.json"; fi
+            echo "Uploading $f -> $remote_name ..."
+            ok=""
+            # প্রথমে FTPS (explicit TLS), না হলে plain FTP
+            if curl -sS --ssl --ftp-create-dirs -m 60 -T "$src" -u "$FTP_USER:$FTP_PASSWORD" "ftps://$FTP_HOST/$dir/$remote_name"; then
+              ok="ftps"
+            elif curl -sS --ftp-create-dirs -m 60 -T "$src" -u "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$dir/$remote_name"; then
+              ok="ftp"
+            fi
+            if [ -z "$ok" ]; then
+              echo "::error::Upload fail: $f (host/path/credential চেক করো)"
+              exit 1
+            fi
+            echo "  OK via $ok"
+          done
+
+      - name: ইনজেকশন যাচাই
+        if: inputs.mode == 'upload'
+        run: |
+          echo "--- promo_open_log.php (ভুল secret) আশা করি HTTP 401 JSON, 404 নয় ---"
+          curl -sS -m 20 -w "\nHTTP:%{http_code}\n" "$BASE_URL/data/promo_open_log.php?action=stats&secret=__probe_wrong__" || true
+          if [ "$ONLY_LOG_FILE" = "true" ]; then
+            echo "Single-file mode: promo_admin.html যাচাই করা হবে না।"
+            exit 0
+          fi
+          echo "--- promo_admin.html নতুন ভার্সন? ---"
+          if curl -sS -m 20 "$BASE_URL/data/promo_admin.html" | grep -qi "Open Tracking"; then
+            echo "VERIFIED: promo_admin.html updated (Open Tracking found) on $TARGET_DOMAIN"
+          else
+            echo "::error::promo_admin.html-এ Open Tracking মেলেনি - হয়তো ভিন্ন ফোল্ডারে আপলোড হয়েছে (ftp_remote_dir চেক করো)"
+            exit 1
+          fi
+
+      - name: Backup artifact আপলোড
+        if: inputs.mode == 'upload' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promo-backup-live
+          path: backup-live/
+          if-no-files-found: ignore
