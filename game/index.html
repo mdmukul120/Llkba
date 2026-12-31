@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a100d">
+  <meta name="description" content="Mukul virul link — ভিডিও খুঁজুন, থাম্বনেইল দেখুন, এবং এক ট্যাপে Telegram-এ খুলুন।">
+  <title>Mukul virul link — ভিডিও লাইব্রেরি</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a100d;
+      --bg-soft: #101813;
+      --panel: #141d17;
+      --panel-hi: #1a251e;
+      --line: rgba(225, 255, 232, .10);
+      --line-hi: rgba(225, 255, 232, .16);
+      --text: #f3f7f1;
+      --muted: #98a89d;
+      --soft: #bdc8bf;
+      --lime: #c4ff68;
+      --mint: #8ce5bd;
+      --blue: #59aef3;
+      --max: 1240px;
+      --radius: 24px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(850px 520px at 92% -8%, rgba(118, 222, 167, .13), transparent 62%),
+        radial-gradient(650px 480px at -10% 30%, rgba(67, 140, 112, .08), transparent 66%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: rgba(196, 255, 104, .28); color: white; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(231, 255, 238, .07);
+      background: rgba(10, 16, 13, .78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .topbar-inner { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: max-content; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid rgba(196, 255, 104, .30);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(196, 255, 104, .19), rgba(140, 229, 189, .08));
+      box-shadow: 0 8px 24px rgba(130, 215, 137, .10);
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+    .brand-mark .mark-fallback { font-size: 22px; font-weight: 900; color: var(--lime); }
+    .brand-copy strong { display: block; font-size: 16px; line-height: 1.05; letter-spacing: -.03em; }
+    .brand-copy small { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1; letter-spacing: .19em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .nav a { padding: 9px 12px; border-radius: 10px; color: var(--muted); font-size: 13px; transition: .2s ease; }
+    .nav a:hover { color: var(--text); background: rgba(255, 255, 255, .055); }
+    .header-cta, .button-primary, .button-quiet, .watch-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .header-cta {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid rgba(89, 174, 243, .27);
+      border-radius: 13px;
+      background: rgba(57, 134, 204, .12);
+      color: #b9dcff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .header-cta:hover { transform: translateY(-2px); border-color: rgba(89, 174, 243, .55); background: rgba(57, 134, 204, .20); }
+    .telegram-icon { color: var(--blue); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 44px; min-height: 570px; padding: 46px 0 70px; }
+    .hero-copy { position: relative; z-index: 1; padding: 12px 0; }
+    .eyebrow, .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #bfe8c6;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow { padding: 8px 11px; border: 1px solid rgba(196, 255, 104, .20); border-radius: 999px; background: rgba(196, 255, 104, .055); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(196, 255, 104, .10); }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 660px; margin: 22px 0 18px; font-size: clamp(46px, 6.2vw, 80px); line-height: 1.08; letter-spacing: -.065em; font-weight: 850; }
+    .hero h1 span { color: var(--lime); text-shadow: 0 6px 44px rgba(196, 255, 104, .12); }
+    .hero-lead { max-width: 500px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button-primary { min-height: 48px; padding: 0 19px; border: 1px solid rgba(208, 255, 145, .36); border-radius: 14px; background: var(--lime); color: #18240f; font-size: 13px; font-weight: 850; box-shadow: 0 12px 30px rgba(158, 222, 77, .15); }
+    .button-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(158, 222, 77, .23); }
+    .button-quiet { min-height: 48px; padding: 0 17px; border: 1px solid var(--line-hi); border-radius: 14px; background: rgba(255,255,255,.025); color: var(--soft); font-size: 13px; font-weight: 700; }
+    .button-quiet:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.06); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 39px; }
+    .stat { display: flex; flex-direction: column; gap: 2px; min-width: 105px; }
+    .stat strong { color: var(--text); font-size: 22px; font-weight: 850; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .stat + .stat { position: relative; }
+    .stat + .stat::before { position: absolute; top: 5px; left: -15px; width: 1px; height: 34px; background: var(--line-hi); content: ""; }
+
+    .hero-art { position: relative; min-height: 435px; isolation: isolate; }
+    .hero-art::before, .hero-art::after { position: absolute; z-index: -1; border-radius: 50%; content: ""; filter: blur(1px); }
+    .hero-art::before { width: 315px; height: 315px; top: 48px; right: 4%; border: 1px solid rgba(196,255,104,.12); box-shadow: 0 0 0 35px rgba(196,255,104,.018), 0 0 0 70px rgba(196,255,104,.012); }
+    .hero-art::after { width: 270px; height: 270px; bottom: -5px; left: 5%; background: radial-gradient(circle, rgba(111,206,155,.13), transparent 68%); }
+    .hero-poster {
+      position: absolute;
+      top: 10px;
+      right: 10%;
+      width: min(340px, 73%);
+      height: 420px;
+      overflow: hidden;
+      transform: rotate(2.3deg);
+      border: 1px solid rgba(230,255,235,.18);
+      border-radius: 28px;
+      background: linear-gradient(140deg, #27382c, #111813 70%);
+      box-shadow: 0 30px 80px rgba(0,0,0,.52), 0 0 65px rgba(148,231,126,.08);
+    }
+    .hero-poster > a { position: absolute; inset: 0; display: block; }
+    .hero-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: transform .5s ease; }
+    .hero-poster img.is-broken, .hero-mini img.is-broken { display: none; }
+    .hero-poster:hover img { transform: scale(1.05); }
+    .poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,10,7,.05) 22%, rgba(5,10,7,.05) 39%, rgba(5,10,7,.88) 100%); }
+    .poster-chip { position: absolute; top: 17px; left: 17px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(8,14,10,.54); color: white; font-size: 9px; font-weight: 800; letter-spacing: .11em; backdrop-filter: blur(12px); }
+    .poster-play { position: absolute; top: 46%; left: 50%; display: grid; width: 58px; height: 58px; transform: translate(-50%,-50%); place-items: center; border: 1px solid rgba(255,255,255,.54); border-radius: 50%; background: rgba(12,18,14,.42); color: white; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+    .poster-play svg { width: 18px; height: 18px; margin-left: 3px; }
+    .poster-copy { position: absolute; right: 19px; bottom: 22px; left: 19px; color: white; }
+    .poster-copy small { color: #d0e9d4; font-size: 9px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .poster-copy strong { display: block; margin-top: 5px; overflow: hidden; font-size: 21px; line-height: 1.3; letter-spacing: -.03em; text-overflow: ellipsis; white-space: nowrap; }
+    .hero-mini {
+      position: absolute;
+      top: 76px;
+      left: 1%;
+      width: 147px;
+      height: 188px;
+      overflow: hidden;
+      transform: rotate(-8deg);
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 20px;
+      background: #172219;
+      box-shadow: var(--shadow);
+    }
+    .hero-mini img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-mini::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(0,0,0,.55)); content: ""; }
+    .floating-note { position: absolute; z-index: 2; right: 0; bottom: 25px; display: flex; align-items: center; gap: 11px; padding: 13px 16px; border: 1px solid rgba(240,255,243,.14); border-radius: 17px; background: rgba(18,27,21,.86); box-shadow: var(--shadow); backdrop-filter: blur(16px); }
+    .floating-symbol { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 12px; background: rgba(196,255,104,.13); color: var(--lime); }
+    .floating-note strong { display: block; font-size: 12px; }
+    .floating-note small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+
+    /* Library */
+    .library { padding: 38px 0 78px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 25px; }
+    .section-kicker { color: #a9c7ae; }
+    .section-heading h2 { margin: 8px 0 4px; font-size: clamp(30px, 4vw, 43px); line-height: 1.2; letter-spacing: -.05em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .total-pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.025); color: var(--soft); font-size: 11px; white-space: nowrap; }
+    .total-pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(196,255,104,.09); }
+    .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .search-wrap { position: relative; flex: 1 1 400px; }
+    .search-icon { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; transform: translateY(-50%); color: #819187; pointer-events: none; }
+    .search-input { width: 100%; min-height: 50px; padding: 0 48px 0 45px; outline: none; border: 1px solid var(--line-hi); border-radius: 15px; background: rgba(19,27,22,.84); color: var(--text); font-size: 13px; transition: border .2s, box-shadow .2s; }
+    .search-input::placeholder { color: #78877c; }
+    .search-input:focus { border-color: rgba(196,255,104,.55); box-shadow: 0 0 0 4px rgba(196,255,104,.08); }
+    .search-clear { position: absolute; top: 50%; right: 9px; display: none; width: 30px; height: 30px; transform: translateY(-50%); place-items: center; border: 0; border-radius: 9px; background: rgba(255,255,255,.06); color: var(--soft); cursor: pointer; }
+    .search-clear.is-visible { display: grid; }
+    .sort-select { min-height: 50px; padding: 0 38px 0 14px; appearance: none; border: 1px solid var(--line-hi); border-radius: 15px; outline: none; background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a2b1a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center; color: var(--soft); font-size: 12px; cursor: pointer; }
+    .sort-select:focus { border-color: rgba(196,255,104,.5); }
+    .filter-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 23px; }
+    .filter-label { margin-right: 3px; color: #7f8e83; font-size: 11px; }
+    .filter-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; transition: .18s ease; }
+    .filter-chip:hover { color: var(--text); border-color: var(--line-hi); }
+    .filter-chip.is-active { border-color: rgba(196,255,104,.40); background: rgba(196,255,104,.09); color: #d9ffb0; }
+    .filter-chip b { color: inherit; font-size: 10px; opacity: .75; }
+    .results-line { display: flex; justify-content: space-between; margin: 0 0 14px; color: #849288; font-size: 11px; }
+    .results-line strong { color: var(--soft); font-weight: 700; }
+    .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .video-card { overflow: hidden; border: 1px solid var(--line); border-radius: 19px; background: linear-gradient(150deg, rgba(26,36,29,.93), rgba(16,23,19,.95)); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+    .video-card:hover { transform: translateY(-5px); border-color: rgba(196,255,104,.28); box-shadow: 0 20px 44px rgba(0,0,0,.24); }
+    .card-image { position: relative; display: block; overflow: hidden; aspect-ratio: 1.23 / 1; background: linear-gradient(135deg, #25362a, #121a15 72%); }
+    .card-image::before { position: absolute; z-index: 1; inset: 35% 0 0; background: linear-gradient(transparent,rgba(4,8,6,.53)); content: ""; pointer-events: none; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.75,.2,1), opacity .2s; }
+    .video-card:hover .card-image img { transform: scale(1.045); }
+    .card-image img.is-broken { display: none; }
+    .image-failed { background: radial-gradient(circle at 30% 30%, rgba(196,255,104,.18), transparent 45%), linear-gradient(135deg,#25362a,#121a15 72%); }
+    .image-failed::after { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(219,255,223,.45); font-size: 42px; content: "▶"; }
+    .card-number { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.17); border-radius: 9px; background: rgba(7,12,9,.58); color: white; font-size: 10px; font-weight: 800; backdrop-filter: blur(9px); }
+    .card-type { position: absolute; z-index: 2; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.13); border-radius: 9px; background: rgba(7,12,9,.57); color: #e6f4e8; font-size: 8px; font-weight: 800; letter-spacing: .07em; backdrop-filter: blur(9px); }
+    .card-type svg { width: 12px; height: 12px; }
+    .card-play { position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: 43px; height: 43px; transform: translate(-50%,-50%) scale(.94); place-items: center; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; background: rgba(10,16,13,.43); color: white; opacity: .92; backdrop-filter: blur(8px); transition: .2s ease; }
+    .card-play svg { width: 14px; height: 14px; margin-left: 2px; }
+    .video-card:hover .card-play { transform: translate(-50%,-50%) scale(1.06); background: var(--lime); color: #17220f; }
+    .card-body { padding: 13px 14px 14px; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; color: #87968b; font-size: 10px; }
+    .card-meta .date { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .card-body h3 { min-height: 40px; margin: 0 0 12px; overflow: hidden; color: #f0f5ef; font-size: 14px; font-weight: 750; line-height: 1.42; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .card-actions { display: flex; align-items: stretch; gap: 7px; }
+    .watch-link { display: flex; flex: 1; min-width: 0; min-height: 38px; justify-content: space-between; padding: 0 10px; border: 1px solid rgba(196,255,104,.21); border-radius: 11px; background: rgba(196,255,104,.075); color: #d8ffae; font-size: 10px; font-weight: 750; }
+    .watch-link:hover { transform: translateY(-1px); border-color: rgba(196,255,104,.46); background: rgba(196,255,104,.14); }
+    .watch-label { display: inline-flex; align-items: center; gap: 7px; min-width: 0; white-space: nowrap; }
+    .watch-link .telegram-icon { width: 15px; height: 15px; }
+    .watch-link .external-icon { width: 14px; height: 14px; color: #b9c6bd; }
+    .download-link { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 0 10px; border: 1px solid rgba(89,174,243,.23); border-radius: 11px; background: rgba(89,174,243,.08); color: #b9dcff; font-size: 10px; font-weight: 750; white-space: nowrap; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .download-link:hover { transform: translateY(-1px); border-color: rgba(89,174,243,.48); background: rgba(89,174,243,.16); }
+    .download-link svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .empty-state { display: none; padding: 64px 22px; border: 1px dashed var(--line-hi); border-radius: 20px; color: var(--muted); text-align: center; }
+    .empty-state.is-visible { display: block; }
+    .empty-icon { display: grid; width: 52px; height: 52px; margin: 0 auto 13px; place-items: center; border-radius: 17px; background: rgba(255,255,255,.06); color: var(--soft); font-size: 23px; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--text); font-size: 15px; }
+    .empty-state p { margin: 0; font-size: 12px; }
+
+    /* Support panel */
+    .support { padding: 5px 0 88px; }
+    .support-panel { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 34px; overflow: hidden; min-height: 270px; padding: 34px 39px; border: 1px solid rgba(208,255,218,.12); border-radius: 28px; background: linear-gradient(120deg, rgba(24,37,28,.96), rgba(16,24,19,.91)); box-shadow: var(--shadow); }
+    .support-panel::before { position: absolute; top: -150px; right: 15%; width: 330px; height: 330px; border-radius: 50%; background: rgba(133,217,151,.08); filter: blur(2px); content: ""; }
+    .support-copy { position: relative; z-index: 2; }
+    .support-copy h2 { max-width: 470px; margin: 10px 0 8px; font-size: clamp(25px,3.4vw,36px); line-height: 1.25; letter-spacing: -.045em; }
+    .support-copy p { max-width: 440px; margin-bottom: 19px; color: var(--muted); font-size: 13px; }
+    .support-art { position: relative; z-index: 1; justify-self: end; width: min(100%, 375px); height: 205px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 19px; background: linear-gradient(135deg,#283b2b,#101713); box-shadow: 0 20px 45px rgba(0,0,0,.28); }
+    .support-art img { width: 100%; height: 100%; object-fit: cover; opacity: .78; }
+    .support-art img.is-broken { display: none; }
+    .support-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,15,11,.10), rgba(9,15,11,.03) 50%, rgba(9,15,11,.37)); content: ""; }
+    .support-art-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(196,255,104,.75); font-size: 45px; }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--line); background: rgba(5,9,7,.28); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px; color: #85938a; font-size: 11px; }
+    .footer-brand { color: #c8d2cb; font-weight: 750; }
+    .footer-link { display: inline-flex; align-items: center; gap: 7px; color: #a9d3f4; transition: color .2s; }
+    .footer-link:hover { color: white; }
+    .footer-link svg { width: 15px; height: 15px; }
+    .back-top { position: fixed; z-index: 15; right: 22px; bottom: 20px; display: grid; width: 42px; height: 42px; opacity: 0; transform: translateY(8px); pointer-events: none; place-items: center; border: 1px solid var(--line-hi); border-radius: 14px; background: rgba(18,27,21,.9); color: var(--lime); box-shadow: var(--shadow); transition: .2s ease; }
+    .back-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .back-top svg { width: 18px; height: 18px; }
+
+    @media (max-width: 1050px) {
+      .hero { gap: 18px; }
+      .hero-art { transform: scale(.92); transform-origin: center right; }
+      .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .topbar-inner { min-height: 66px; gap: 10px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+      .nav { display: none; }
+      .header-cta { margin-left: auto; min-height: 39px; padding: 0 11px; font-size: 11px; }
+      .header-cta .cta-text { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 0; min-height: auto; padding: 50px 0 45px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { max-width: 620px; margin: 18px 0 13px; font-size: clamp(43px, 10vw, 65px); }
+      .hero-lead { max-width: 570px; font-size: 14px; }
+      .hero-actions { margin-top: 20px; }
+      .hero-stats { gap: 25px; margin-top: 28px; }
+      .stat strong { font-size: 19px; }
+      .hero-art { width: 100%; max-width: 500px; min-height: 355px; margin: 16px auto 0; transform: none; }
+      .hero-art::before { width: 260px; height: 260px; top: 42px; right: 7%; }
+      .hero-poster { top: 10px; right: 13%; width: min(280px, 68%); height: 328px; border-radius: 23px; }
+      .hero-mini { top: 58px; left: 4%; width: 114px; height: 147px; border-radius: 16px; }
+      .floating-note { right: 2px; bottom: 7px; padding: 10px 12px; }
+      .floating-symbol { width: 31px; height: 31px; }
+      .library { padding: 28px 0 60px; }
+      .section-heading { align-items: start; }
+      .section-heading h2 { font-size: 32px; }
+      .total-pill { margin-top: 23px; }
+      .toolbar { align-items: stretch; }
+      .search-wrap { flex-basis: 100%; }
+      .sort-select { width: 100%; }
+      .sort-holder { flex: 0 0 145px; }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .card-image { aspect-ratio: 1.08 / 1; }
+      .card-body { padding: 11px 11px 12px; }
+      .card-body h3 { font-size: 12px; min-height: 35px; }
+      .card-meta { font-size: 9px; }
+      .watch-link { min-height: 36px; padding: 0 8px; font-size: 10px; }
+      .support { padding-bottom: 60px; }
+      .support-panel { grid-template-columns: 1fr; gap: 22px; padding: 26px; }
+      .support-art { justify-self: stretch; width: 100%; height: 190px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand-copy strong { font-size: 14px; }
+      .brand-copy small { font-size: 8px; }
+      .hero { padding-top: 39px; }
+      .hero h1 { font-size: clamp(39px, 11vw, 52px); }
+      .hero-lead { font-size: 13px; }
+      .hero-stats { gap: 18px; }
+      .stat { min-width: 82px; }
+      .stat + .stat::before { left: -10px; }
+      .stat strong { font-size: 17px; }
+      .stat span { max-width: 88px; font-size: 9px; }
+      .hero-art { min-height: 315px; margin-top: 9px; }
+      .hero-poster { right: 10%; width: 68%; height: 293px; }
+      .hero-mini { top: 53px; left: 0; width: 96px; height: 125px; }
+      .poster-copy strong { font-size: 17px; }
+      .floating-note { right: 0; bottom: 4px; }
+      .floating-note small { font-size: 9px; }
+      .section-heading { display: block; }
+      .section-heading h2 { font-size: 29px; }
+      .total-pill { margin-top: 13px; }
+      .toolbar { flex-direction: column; }
+      .sort-holder { flex: auto; }
+      .sort-select { min-height: 45px; }
+      .search-input { min-height: 47px; }
+      .filter-row { gap: 6px; }
+      .filter-label { width: 100%; margin-bottom: 1px; }
+      .filter-chip { min-height: 32px; padding: 0 10px; font-size: 10px; }
+      .video-grid { gap: 10px; }
+      .card-image { aspect-ratio: .96 / 1; }
+      .card-number { top: 8px; left: 8px; padding: 5px 7px; font-size: 9px; }
+      .card-type { top: 8px; right: 8px; gap: 3px; padding: 5px 6px; font-size: 7px; }
+      .card-body { padding: 9px 9px 10px; }
+      .card-body h3 { margin-bottom: 9px; font-size: 11px; }
+      .watch-link { gap: 4px; padding: 0 7px; font-size: 9px; }
+      .watch-link .telegram-icon { width: 13px; height: 13px; }
+      .download-link { width: 36px; min-width: 36px; padding: 0; }
+      .download-link .download-text { display: none; }
+      .support-panel { padding: 23px 19px; border-radius: 22px; }
+      .support-copy h2 { font-size: 26px; }
+      .support-art { height: 155px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 7px; min-height: 92px; }
+      .back-top { right: 13px; bottom: 13px; width: 38px; height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Mukul virul link, হোম">
+        <span class="brand-mark"><span class="mark-fallback" aria-hidden="true">E</span><img id="brandLogo" alt="" hidden></span>
+        <span class="brand-copy"><strong>Mukul virul link</strong><small>VIDEO LIBRARY</small></span>
+      </a>
+      <nav class="nav" aria-label="প্রধান নেভিগেশন">
+        <a href="#library">ভিডিও লাইব্রেরি</a>
+        <a href="#support">সাহায্য</a>
+      </nav>
+      <a class="header-cta" href="https://t.me/VLE_HelpDesk_bot" target="_blank" rel="noopener noreferrer">
+        <svg class="icon telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.6 18.2 20c-.24 1.1-.88 1.36-1.78.85l-4.92-3.62-2.38 2.3c-.26.27-.49.5-1 .5l.36-5.01 9.1-8.22c.4-.36-.09-.56-.62-.2L5.72 13.68.9 12.17c-1.05-.33-1.07-1.05.22-1.56L19.96 3.3c.87-.32 1.63.2 1.44 1.3Z"/></svg>
+        <span class="cta-text">Telegram সহায়তা</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> TELEGRAM VIDEO COLLECTION</div>
+        <h1 id="hero-title">আপনার পরের<br><span>প্রিয় ভিডিও</span><br>খুঁজে নিন।</h1>
+        <p class="hero-lead">থাম্বনেইল দেখে পছন্দ করুন, তারপর এক ট্যাপে Telegram-এ খুলুন। পুরো লাইব্রেরি সাজানো আছে এক জায়গায়—সহজে খুঁজুন, সহজে দেখুন।</p>
+        <div class="hero-actions">
+          <a class="button-primary" href="#library">লাইব্রেরি দেখুন <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="button-quiet" href="https://t.me/VLE_HelpDesk_bot" target="_blank" rel="noopener noreferrer"><svg class="icon telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.6 18.2 20c-.24 1.1-.88 1.36-1.78.85l-4.92-3.62-2.38 2.3c-.26.27-.49.5-1 .5l.36-5.01 9.1-8.22c.4-.36-.09-.56-.62-.2L5.72 13.68.9 12.17c-1.05-.33-1.07-1.05.22-1.56L19.96 3.3c.87-.32 1.63.2 1.44 1.3Z"/></svg> সাহায্য নিন</a>
+        </div>
+        <div class="hero-stats" aria-label="লাইব্রেরির পরিসংখ্যান">
+          <div class="stat"><strong id="statVideos">—</strong><span>ভিডিও তালিকায়</span></div>
+          <div class="stat"><strong id="statLinks">—</strong><span>ইউনিক Telegram লিংক</span></div>
+          <div class="stat"><strong>এক ট্যাপ</strong><span>সরাসরি Telegram-এ</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="লাইব্রেরির ভিডিও প্রিভিউ">
+        <div class="hero-mini"><img id="heroMiniImage" alt="আরও একটি ভিডিওর থাম্বনেইল" loading="lazy"></div>
+        <div class="hero-poster">
+          <a id="heroPosterLink" href="#library" target="_blank" rel="noopener noreferrer" aria-label="ফিচার করা ভিডিও Telegram-এ খুলুন">
+            <img id="heroImage" alt="ভিডিও থাম্বনেইল" fetchpriority="high">
+            <span class="poster-shade"></span>
+            <span class="poster-chip">THE COLLECTION</span>
+            <span class="poster-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.87-1.28 1.54-.85l9.65 6.2a1 1 0 0 1 0 1.7l-9.65 6.2A1 1 0 0 1 8 18.2V5.8Z"/></svg></span>
+            <span class="poster-copy"><small>FEATURED VIDEO</small><strong id="heroVideoTitle">ভিডিও লাইব্রেরি</strong></span>
+          </a>
+        </div>
+        <div class="floating-note"><span class="floating-symbol"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12"/><circle cx="12" cy="12" r="4"/></svg></span><span><strong>পছন্দেরটি বেছে নিন</strong><small>এক ক্লিকেই Telegram-এ</small></span></div>
+      </div>
+    </section>
+
+    <section class="wrap library" id="library" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">DISCOVER SOMETHING NEW</span>
+          <h2 id="library-title">ভিডিও লাইব্রেরি</h2>
+          <p>থাম্বনেইল দেখে পছন্দের লিংকটি খুলুন।</p>
+        </div>
+        <div class="total-pill"><i aria-hidden="true"></i><span><b id="totalCount">—</b>টি কনটেন্ট</span></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="ভিডিওর নাম বা নম্বর লিখে খুঁজুন..." autocomplete="off" aria-label="ভিডিও খুঁজুন">
+          <button class="search-clear" id="searchClear" type="button" aria-label="সার্চ মুছুন">×</button>
+        </label>
+        <label class="sort-holder">
+          <select class="sort-select" id="sortSelect" aria-label="ভিডিও সাজানোর ধরন">
+            <option value="latest">সর্বশেষ আগে</option>
+            <option value="oldest">পুরোনো আগে</option>
+            <option value="title">নাম অনুযায়ী</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="কনটেন্টের ধরন বেছে নিন">
+        <span class="filter-label">দেখান:</span>
+        <button class="filter-chip is-active" type="button" data-filter="all" aria-pressed="true">সব <b id="allFilterCount">—</b></button>
+        <button class="filter-chip" type="button" data-filter="telegram" aria-pressed="false">Telegram <b id="telegramFilterCount">—</b></button>
+        <button class="filter-chip" type="button" data-filter="other" aria-pressed="false">অন্যান্য লিংক <b id="otherFilterCount">—</b></button>
+      </div>
+
+      <div class="results-line"><span id="resultsCount" aria-live="polite">লোড হচ্ছে...</span><span>ডাউনলোড বাটনে Telegram bot খুলবে</span></div>
+      <div class="video-grid" id="videoGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" role="status">
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <strong>কোনো মিল পাওয়া যায়নি</strong>
+        <p>অন্য কোনো নাম বা নম্বর দিয়ে আবার খুঁজে দেখুন।</p>
+      </div>
+    </section>
+
+    <section class="wrap support" id="support" aria-labelledby="support-title">
+      <div class="support-panel">
+        <div class="support-copy">
+          <span class="section-kicker">TELEGRAM HELP DESK</span>
+          <h2 id="support-title">লিংক খুলতে সমস্যা হচ্ছে?</h2>
+          <p>কোনো ভিডিও লিংক কাজ না করলে বা সাহায্য দরকার হলে Telegram-এ যোগাযোগ করুন।</p>
+          <a class="button-primary" href="https://t.me/VLE_HelpDesk_bot" target="_blank" rel="noopener noreferrer">HelpDesk-এ মেসেজ করুন <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        </div>
+        <div class="support-art" aria-label="Mukul virul link ব্যানার">
+          <span class="support-art-fallback" aria-hidden="true">✦</span>
+          <img id="supportBanner" alt="Mukul virul link-এর ব্যানার" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><span class="footer-brand">Mukul virul link</span> · ভিডিও লিংক Telegram-এ খুলবে · © <span id="currentYear"></span></div>
+      <a class="footer-link" href="https://t.me/VLE_HelpDesk_bot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.6 18.2 20c-.24 1.1-.88 1.36-1.78.85l-4.92-3.62-2.38 2.3c-.26.27-.49.5-1 .5l.36-5.01 9.1-8.22c.4-.36-.09-.56-.62-.2L5.72 13.68.9 12.17c-1.05-.33-1.07-1.05.22-1.56L19.96 3.3c.87-.32 1.63.2 1.44 1.3Z"/></svg> Telegram HelpDesk</a>
+    </div>
+  </footer>
+  <a class="back-top" id="backTop" href="#top" aria-label="উপরে ফিরে যান"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></a>
+
+  <script id="catalog-data" type="application/json">[{"title":"Video #264 · 12b1248e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000059170.webp","link":"https://t.me/Vle_hub_bot?start=348beUzOb2Soo5bEVP_Toe6h4jJlsUXwSOvsV72Rax5I10","createdAt":"2026-12-31T15:43:24.677167+00:00","order":-269},{"title":"Video #265 · 9d52bf02","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057895.webp","link":"https://t.me/Vle_hub2_bot?start=221Bvs4gyKxN_kACpn3ZFiI32ftzlTPRTUWyo3fNlaqwmw","createdAt":"2026-12-31T15:43:24.677167+00:00","order":-268},{"title":"Video #266 · 02e793df","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057897.webp","link":"https://t.me/Vle_hub2_bot?start=224Sdc-i10UByb3jf-RXTEffibl5UTTPqA6r_43cYaQ-Vo","createdAt":"2026-12-31T15:43:24.677167+00:00","order":-267},{"title":"Video #267 · 054fadb3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057892.webp","link":"https://t.me/Vle_hub2_bot?start=2198Rk9hCHwtOQxZVDoq8MHTrA41ot8M0r9s9hwJoxUbjg","createdAt":"2026-12-31T15:43:24.677167+00:00","order":-266},{"title":"Video #268 · 75cf3e24","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057890.webp","link":"https://t.me/Vle_hub2_bot?start=217Ltuo_wy2Wg7YKKH3CXtg6GxMROtYwETMidJ6OOkEwUY","createdAt":"2026-12-31T15:43:24.677167+00:00","order":-265},{"title":"Video #260 · 68de274a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057888.webp","link":"https://t.me/Vle_hub2_bot?start=2169wsGMrCF7UdYQZ9paX_hH2jKW4GPE79eFb0mEjuU6lA","createdAt":"2026-12-31T04:09:32.948262+00:00","order":-264},{"title":"Video #261 · 0b845305","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057884.webp","link":"https://t.me/Vle_hub2_bot?start=212xRt1A3I81_GoT9FCoDRgToLNHapgBbkG1pl__f9rQW0","createdAt":"2026-12-31T04:09:32.948262+00:00","order":-263},{"title":"Video #262 · f4fb1592","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057882.webp","link":"https://t.me/Vle_hub2_bot?start=211nPooc0EK3mdNl9wTKlj-9LD_DcpQK62vlJPhkfxquiA","createdAt":"2026-12-31T04:09:32.948262+00:00","order":-262},{"title":"Video #263 · 285875ce","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057880.webp","link":"https://t.me/Vle_hub2_bot?start=2094od_Z5nI4qNfNqK3ICLYY1JhhnwGbxkYfb0d5D6Vdtg","createdAt":"2026-12-31T04:09:32.948262+00:00","order":-261},{"title":"Video #256 · 6759ce15","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057878.webp","link":"https://t.me/Vle_hub2_bot?start=206VRSf_7vuaKtV5LX-KMDT-BxT1fyKoWEutHThXgaryOg","createdAt":"2026-12-28T10:26:34.587782+00:00","order":-260},{"title":"Video #257 · 41f5ba45","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057876.webp","link":"https://t.me/Vle_hub2_bot?start=204PatfFBuoas38twZ8CtmvPg6oal4iwgqbnOTJPWxns58","createdAt":"2026-12-28T10:26:34.587782+00:00","order":-259},{"title":"Video #258 · 6950a870","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057874.webp","link":"https://t.me/Vle_hub2_bot?start=202VdBopX4Kkg6e6YZZ1EOaov9H3sgLehhEd7HC1br5rfs","createdAt":"2026-12-28T10:26:34.587782+00:00","order":-258},{"title":"Video #259 · bada116c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057872.webp","link":"https://t.me/Vle_hub2_bot?start=2004g1NrbyF4L-ehdVnDShhovjeVWHUE4v2piDPF_9zzRQ","createdAt":"2026-12-28T10:26:34.587782+00:00","order":-257},{"title":"Monika Kabir 1","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/06tmlzz-my46abr8.jpg","link":"https://t.me/Vle_hub2_bot?start=235UpadSeecGmeyOFuh6rM6Wm-c6Ouo_cZxJfcw9GOtzYE","createdAt":"2026-12-26T12:10:06.198498+00:00","order":-256},{"title":"Monika Kabir 2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057962.webp","link":"https://t.me/Vle_hub2_bot?start=23698azL9-W8Vrh_s_mbWHIMQpsKXjidj0fGlWrMzC3Y7o","createdAt":"2026-12-26T12:10:06.198498+00:00","order":-255},{"title":"Monika Kabir 3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057912.webp","link":"https://t.me/Vle_hub2_bot?start=238SXPeGlv6WJQCsX2HnZUrqMIEEgtKosgvC5gIOlBn8qQ","createdAt":"2026-12-26T12:10:06.198498+00:00","order":-254},{"title":"Video #249 · 3b697d16","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057789.webp","link":"https://t.me/Vle_hub_bot?start=271P9NY-lM-h6mhuBUAD6ExggV8wgAcp0aOl-1M0M6wA8o","createdAt":"2026-12-25T10:49:11.706055+00:00","order":-253},{"title":"Video #250 · eb10a965","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057788.webp","link":"https://t.me/Vle_hub_bot?start=273B9e-wnf87P4BOv1PrrCYn6SWBf9MqAMnN9xEQreh8h0","createdAt":"2026-12-25T10:49:11.706055+00:00","order":-252},{"title":"Video #251 · d147fd6a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057787.webp","link":"https://t.me/Vle_hub_bot?start=275xoTLjJW7eQDJunbsL4f7LQNW2mdpnnE86u7KDl2fUHc","createdAt":"2026-12-25T10:49:11.706055+00:00","order":-251},{"title":"Video #252 · 315b7aa8","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057704.webp","link":"https://t.me/Vle_hub_bot?start=279pLeIpFEQZ4PGYRncNUwjivRUcunh_6E9Z7jAif9z8H0","createdAt":"2026-12-25T10:49:11.706055+00:00","order":-250},{"title":"Video #245 · 245b2d3e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057705.webp","link":"https://t.me/Vle_hub_bot?start=2778KPTR4sU6JGgYo6tLKty1g5QUbUY57kOP32d_4LZb_I","createdAt":"2026-12-24T17:14:07.453823+00:00","order":-249},{"title":"Video #246 · 45c19187","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057703.webp","link":"https://t.me/Vle_hub_bot?start=281fAT3YDWst7TAJHVR6WygAkb1UBl12WAszZLD-3N9Y3g","createdAt":"2026-12-24T17:14:07.453823+00:00","order":-248},{"title":"Video #247 · fba75912","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057701.webp","link":"https://t.me/Vle_hub_bot?start=285eehNnxTjjB2yMoI4rQsdbhZtYp9j2tTHAU-Zm8ZlLLY","createdAt":"2026-12-24T17:14:07.453823+00:00","order":-247},{"title":"Video #248 · 7bf82022","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057702.webp","link":"https://t.me/Vle_hub_bot?start=283PJBI4p4-sRDzBaeXzrPfzPR4MjfN52rjZlHlwtqGXLA","createdAt":"2026-12-24T17:14:07.453823+00:00","order":-246},{"title":"Video #240 · e2c00be8","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057700.webp","link":"https://t.me/Vle_hub_bot?start=288Bd9WxT3HdXkCl-B9tgW1k7oSo85U--sH-fOZ0YPuyr8","createdAt":"2026-12-23T11:57:00.131027+00:00","order":-245},{"title":"Video #241 · 749d417d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057699.webp","link":"https://t.me/Vle_hub_bot?start=2905xefXHvJr1kjV_FMtS5GBC1W8zDoV3Q2tnvcXhEGfgA","createdAt":"2026-12-23T11:57:00.131027+00:00","order":-244},{"title":"Video #242 · 89258021","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057698.webp","link":"https://t.me/Vle_hub_bot?start=2926X0v11CKcHKJFHKdZfJQx0Dhw2IzIZ4npPu7ylLV4Nc","createdAt":"2026-12-23T11:57:00.131027+00:00","order":-243},{"title":"Video #243 · 504f3088","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057697.webp","link":"https://t.me/Vle_hub_bot?start=294awbytoTnViXDcL8DHXjjE31avkjKUDlvdS3fbwS_0qw","createdAt":"2026-12-23T11:57:00.131027+00:00","order":-242},{"title":"Video #244 · dc95ccc6","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000057696.webp","link":"https://t.me/Vle_hub_bot?start=296NIMnrCrvynofHTIfPVquPZKXJobbc-FHR_uqJ0BMgeM","createdAt":"2026-12-23T11:57:00.131027+00:00","order":-241},{"title":"Video #235 · 721c5ece","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056383.webp","link":"https://t.me/Vle_hub2_bot?start=171kiNyYQnwS2sZp1PcdhSQKBV9Fmfbq7vlle6kz6dQ_Fk","createdAt":"2026-12-21T17:53:10.514584+00:00","order":-240},{"title":"Video #236 · 68044aac","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056377.webp","link":"https://t.me/Vle_hub2_bot?start=1730UeUHdI-4bFLYPwMmIxfk7DJHCO5ewssdERm1lwsIdk","createdAt":"2026-12-21T17:53:10.514584+00:00","order":-239},{"title":"Video #237 · f7bda633","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056358.webp","link":"https://t.me/Vle_hub2_bot?start=175rG94NTu_qewjFQxfKkyBcTXPPZDUsu5Mnz0r6a5t1FI","createdAt":"2026-12-21T17:53:10.514584+00:00","order":-238},{"title":"Video #238 · 8c56f99a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056360.webp","link":"https://t.me/Vle_hub2_bot?start=177ar3ETzuHt0I5XVUd90bloQjKBnOUUe-IcIMubP1y8ng","createdAt":"2026-12-21T17:53:10.514584+00:00","order":-237},{"title":"Video #239 · f2bb6f6d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056350.webp","link":"https://t.me/Vle_hub2_bot?start=179ssXxiITLgPW1nbxHSPeT1A4d21E8hoyTNuBh8Mz_I7o","createdAt":"2026-12-21T17:53:10.514584+00:00","order":-236},{"title":"Video #234","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056336.webp","link":"https://t.me/Vle_hub2_bot?start=1918kSEQZ08Tx02mjREFrb9r7FB_ltoqhBXYIZ7usKiVoA","createdAt":"2026-12-17T14:38:27.942848+00:00","order":-235},{"title":"Video #230 · 451ca94c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056345.webp","link":"https://t.me/Vle_hub2_bot?start=183iX5UryNKk5uqa5ImKsI1MbOqjV_oELFnPj4E_GUw-Oo","createdAt":"2026-12-17T14:34:57.651891+00:00","order":-234},{"title":"Video #231 · e24e5e02","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056347.webp","link":"https://t.me/Vle_hub2_bot?start=181rXsi_lOpJc4-HinJ2UQ9AFjlavydiUduB92nX4OAic4","createdAt":"2026-12-17T14:34:57.651891+00:00","order":-233},{"title":"Video #232 · ec4e9712","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056341.webp","link":"https://t.me/Vle_hub2_bot?start=185es8b8IaYA7cT2g1Te7-zjz5YJxC3JNuR14aETjsqkJQ","createdAt":"2026-12-17T14:34:57.651891+00:00","order":-232},{"title":"Video #233 · 76a9c28c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056339.webp","link":"https://t.me/Vle_hub2_bot?start=189Dx5mUVSiC45kRg9OsDQnwBKige2o6ZdNNPorDKhS3iE","createdAt":"2026-12-17T14:34:57.651891+00:00","order":-231},{"title":"Video #225 · c00b9517","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056333.webp","link":"https://t.me/Vle_hub2_bot?start=1918kSEQZ08Tx02mjREFrb9r7FB_ltoqhBXYIZ7usKiVoA","createdAt":"2026-12-15T12:49:04.88444+00:00","order":-230},{"title":"Video #226 · 1fa002fe","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056331.webp","link":"https://t.me/Vle_hub2_bot?start=197Id7MQPkoPesX4FkL5rPYoQximTtaNW_iKRrgHB_-dX4","createdAt":"2026-12-15T12:49:04.88444+00:00","order":-229},{"title":"Video #227 · 9e4b4319","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056441.webp","link":"https://t.me/Vle_hub_bot?start=243ZnWONzf3oDK2cwyvAJVTUgtGYtp-bif6R3FMYmsieTU","createdAt":"2026-12-15T12:49:04.88444+00:00","order":-228},{"title":"Video #228 · 3d8dc44d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056328.webp","link":"https://t.me/Vle_hub2_bot?start=1993HndiC3lLxDnB0tDh4zOUVv4KO9YlWvUy7uzX2zfKF8","createdAt":"2026-12-15T12:49:04.88444+00:00","order":-227},{"title":"Video #229 · 6d7ac307","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056438.webp","link":"https://t.me/Vle_hub_bot?start=246i4Dkediv2iTtcUwZCVZXHSJqTgwgtyucK36H8xfUaRI","createdAt":"2026-12-15T12:49:04.88444+00:00","order":-226},{"title":"Video #220 · 611fdeda","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056399.webp","link":"https://t.me/Vle_hub_bot?start=253Hnm3-R7tdM_UHFHzO7jRNGhGFZdTqoW8Nh67LnbOjzU","createdAt":"2026-12-14T12:20:09.966448+00:00","order":-225},{"title":"Video #221 · 958a87d3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056404.webp","link":"https://t.me/Vle_hub_bot?start=249NMb98XIdzNd7xJ-fouzxztg3WAmeGCNolDqbXMFHo_s","createdAt":"2026-12-14T12:20:09.966448+00:00","order":-224},{"title":"Video #222 · 40499151","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056402.webp","link":"https://t.me/Vle_hub_bot?start=251z5tDCZv-RdLf6y4898Uwk4-TI0k_LCJ6Etj3knFWSvo","createdAt":"2026-12-14T12:20:09.966448+00:00","order":-223},{"title":"Video #223 · 0ae967de","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056396.webp","link":"https://t.me/Vle_hub_bot?start=255w5P_km-e4sbhp0pgUCrEpB1OPtEIdpYTHlzAt7CFUeE","createdAt":"2026-12-14T12:20:09.966448+00:00","order":-222},{"title":"Video #224 · caa78d01","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056394.webp","link":"https://t.me/Vle_hub_bot?start=257B2YNzv2_xf6pG19U-brPSNLx_v_9biR3otFl9Jg61sY","createdAt":"2026-12-14T12:20:09.966448+00:00","order":-221},{"title":"Video #215 · b5156bcc","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056391.webp","link":"https://t.me/Vle_hub_bot?start=2592uZbVXaRwlyS8dZ3kLyFDvKpuNSC2EhSKmydHHjGXvU","createdAt":"2026-12-13T09:25:11.328789+00:00","order":-220},{"title":"Video #216 · ff3de52e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056388.webp","link":"https://t.me/Vle_hub_bot?start=261khIhGOtfjgqu9i1yDUwkKkIy4eoPGrmSkiFJLpzS4a4","createdAt":"2026-12-13T09:25:11.328789+00:00","order":-219},{"title":"Video #217 · ac953bb6","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056386.webp","link":"https://t.me/Vle_hub_bot?start=2639YiYX-eCQ-PoBpiQAskP8YCUWZuoMmAczmNn6Y7ggnY","createdAt":"2026-12-13T09:25:11.328789+00:00","order":-218},{"title":"Video #218 · 2fec8013","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056295.webp","link":"https://t.me/Vle_hub_bot?start=267puszfafoSNwH7FrIwP1u2fejPQYpaKKjnzIi-rxzPns","createdAt":"2026-12-13T09:25:11.328789+00:00","order":-217},{"title":"Video #219 · bd85544c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000056266.webp","link":"https://t.me/Vle_hub_bot?start=269TMu160liiuXNbJGFjIsvjTgbtHJCjJ6Xen15cZYTl60","createdAt":"2026-12-13T09:25:11.328789+00:00","order":-216},{"title":"Video #214 · 60108a4d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055432.webp","link":"https://t.me/Vle_hub_bot?start=232CtqzaXh6G6UIP13pn5CvFgDmVlzwaAkzPy4ZNMVuLzU","createdAt":"2026-12-09T07:51:12.57292+00:00","order":-215},{"title":"Video #208 · 9669ae93","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055428.webp","link":"https://t.me/Vle_hub_bot?start=242491VVf3nX1oouxTGhxMYYxV6AGGmYhFpO3OENazN4aQ","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-214},{"title":"Video #209 · ad6101b3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055422.webp","link":"https://t.me/Vle_hub_bot?start=240NzcTHiQjlZXmYCFXdMHyD-sA6CqSHRrfMKGyOcwNbNM","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-213},{"title":"Video #210 · 5d802838","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055424.webp","link":"https://t.me/Vle_hub_bot?start=238SXPeGlv6WJQCsX2HnZUrqMIEEgtKosgvC5gIOlBn8qQ","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-212},{"title":"Video #211 · d46e7486","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055426.webp","link":"https://t.me/Vle_hub_bot?start=23698azL9-W8Vrh_s_mbWHIMQpsKXjidj0fGlWrMzC3Y7o","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-211},{"title":"Video #212 · 04c3e4c6","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055430.webp","link":"https://t.me/Vle_hub_bot?start=234VoFIEUBxwTMTCnBMl5ev-yUoT65XNBBur5iIckWmN18","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-210},{"title":"Video #213 · 34c42e18","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055435.webp","link":"https://t.me/Vle_hub_bot?start=230ZSSBFriLK3hCHSzQWSm28oc9elf18RYFHax3ElDVhF4","createdAt":"2026-12-09T07:49:22.88432+00:00","order":-209},{"title":"Video #203 · c6d4619d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055437.webp","link":"https://t.me/Vle_hub_bot?start=228AJNWshXP06__LNqE4Oodd9qL4w1Nw7oAPMK0PQR1GM8","createdAt":"2026-12-08T15:14:12.865554+00:00","order":-208},{"title":"Video #204 · d54fbc1a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055520.webp","link":"https://t.me/Vle_hub_bot?start=226VOvecjNxaXscXvrV8rl50I4nswAegq3Lp_wlkfpSfAM","createdAt":"2026-12-08T15:14:12.865554+00:00","order":-207},{"title":"Video #205 · 0b75d7df","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055523.webp","link":"https://t.me/Vle_hub_bot?start=224Sdc-i10UByb3jf-RXTEffibl5UTTPqA6r_43cYaQ-Vo","createdAt":"2026-12-08T15:14:12.865554+00:00","order":-206},{"title":"Video #206 · 02af7a74","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055525.webp","link":"https://t.me/Vle_hub_bot?start=221Bvs4gyKxN_kACpn3ZFiI32ftzlTPRTUWyo3fNlaqwmw","createdAt":"2026-12-08T15:14:12.865554+00:00","order":-205},{"title":"Video #207 · 8d6d093c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055528.webp","link":"https://t.me/Vle_hub_bot?start=2198Rk9hCHwtOQxZVDoq8MHTrA41ot8M0r9s9hwJoxUbjg","createdAt":"2026-12-08T15:14:12.865554+00:00","order":-204},{"title":"Video #198 · b808b334","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055047.webp","link":"https://t.me/Vle_hub2_bot?start=166UiNbpPlvM2c4hp7LhzCrQHFnEDeusw8elCJsfor-Y_o","createdAt":"2026-12-07T07:39:15.76033+00:00","order":-203},{"title":"Video #199 · f475231e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055041.webp","link":"https://t.me/Vle_hub2_bot?start=164pyt_hAFw6YOZ3CVG8RfDRcHlFhCQRspMhvIJgzQMxXA","createdAt":"2026-12-07T07:39:15.76033+00:00","order":-202},{"title":"Video #200 · 979eee45","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055003.webp","link":"https://t.me/Vle_hub2_bot?start=162-J5KKwF7dUMhKP3vtaarTykFoj4EcK9DBrK_65ieP08","createdAt":"2026-12-07T07:39:15.76033+00:00","order":-201},{"title":"Video #201 · 908bc161","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054927.webp","link":"https://t.me/Vle_hub2_bot?start=159cwuP85xBpnI7PvXKcoOsC2HTmMuIfYqwSAkmfBEnIzI","createdAt":"2026-12-07T07:39:15.76033+00:00","order":-200},{"title":"Video #202 · 27be0c2b","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054933.webp","link":"https://t.me/Vle_hub2_bot?start=161M-DreRPevB26HlUO_9IbPMvtDoUgXrkdwCfJofYBsLQ","createdAt":"2026-12-07T07:39:15.76033+00:00","order":-199},{"title":"Video #192 · 84a57bb5","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000055049.webp","link":"https://t.me/Vle_hub2_bot?start=168oS2piH7NKGxXZHtEq5tDV1fA16jEmdsUxOIxUpKRPuY","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-198},{"title":"Video #193 · 443bad6f","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/img_1796402011201.webp","link":"https://t.me/Vle_hub2_bot?start=156a145ciCtqbUeET36BhvI8skAa9vhV1IjqAostyfF8OY","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-197},{"title":"Video #194 · 01aab6da","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054902.webp","link":"https://t.me/Vle_hub2_bot?start=1542QjvIgWvHGnGHx5rTFWayZcyhzB-zJKAePVHmMxbYHU","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-196},{"title":"Video #195 · 4e6b7df3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054900.webp","link":"https://t.me/Vle_hub2_bot?start=153c8QqnDiIBdhBpY-DhaQTc5x-2ZpfDv634kuBczCa2CI","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-195},{"title":"Video #196 · 7aaa7ab6","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054898.webp","link":"https://t.me/Vle_hub2_bot?start=150aj2K_kiIvlUFqxFK207qt929qtj1vobYpMyJYxQ4M58","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-194},{"title":"Video #197 · 8e95cf90","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000054892.webp","link":"https://t.me/Vle_hub2_bot?start=148BCtLWZXVo6wEsgMU9-wk7qBqmRGpTFJZ87lNVptI-xg","createdAt":"2026-12-05T07:12:28.939216+00:00","order":-193},{"title":"Video #186 · 18667f7f","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/d86eisy-mwww9jyf.jpg","link":"https://t.me/Vle_hub2_bot?start=147bAycVYW6RLc-JOhftvhsSXcO4pE-fbaQgxEadOGsb44","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-192},{"title":"Video #187 · 90623bd2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000052213.webp","link":"https://t.me/Vle_hub2_bot?start=145kD_Lmtz6EeqcZHIkqNr88RMa_frTjS43sdt2dj-NK5A","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-191},{"title":"Video #188 · ef553724","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/i8ly116-mwww5v98.jpg","link":"https://t.me/Vle_hub2_bot?start=143PQzZFCY8Wofc0pvKAAWl4IyfuzDXvvxyTGk2wfINdy0","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-190},{"title":"Video #189 · 4e6453d0","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/0uzqxet-mwrttju9.webp","link":"https://t.me/Vle_hub2_bot?start=141I7vyExTXS4_TF8I5G68SG3AfHw5XWDkAOXdECEjQTXk","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-189},{"title":"Video #190 · 53e91aab","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051377.webp","link":"https://t.me/Vle_hub_bot?start=208Rb84EJLSmpt_7S2g4SEAcVDhYxWV7mgskz5YHNCCR2M","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-188},{"title":"Video #191 · 31e6105e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051724.webp","link":"https://t.me/Vle_hub_bot?start=202VdBopX4Kkg6e6YZZ1EOaov9H3sgLehhEd7HC1br5rfs","createdAt":"2026-11-26T12:34:08.484659+00:00","order":-187},{"title":"Video #181 · 4103339a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051718.webp","link":"https://t.me/Vle_hub_bot?start=204PatfFBuoas38twZ8CtmvPg6oal4iwgqbnOTJPWxns58","createdAt":"2026-11-25T02:59:59.602304+00:00","order":-186},{"title":"Video #182 · 572ca8fb","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051728.webp","link":"https://t.me/Vle_hub_bot?start=1993HndiC3lLxDnB0tDh4zOUVv4KO9YlWvUy7uzX2zfKF8","createdAt":"2026-11-25T02:59:59.602304+00:00","order":-185},{"title":"Video #183 · d4404767","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051355.webp","link":"https://t.me/Vle_hub_bot?start=2169wsGMrCF7UdYQZ9paX_hH2jKW4GPE79eFb0mEjuU6lA","createdAt":"2026-11-25T02:59:59.602304+00:00","order":-184},{"title":"Video #184 · ddf3cee0","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051363.webp","link":"https://t.me/Vle_hub_bot?start=212xRt1A3I81_GoT9FCoDRgToLNHapgBbkG1pl__f9rQW0","createdAt":"2026-11-25T02:59:59.602304+00:00","order":-183},{"title":"Video #185 · 57caeaa1","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/nrfi1sq-mws49157.jpg","link":"https://t.me/Vle_hub_bot?start=214gYKFIRRKoImKY_DeRISDTrO77nLRUzCHRs10Xzp349s","createdAt":"2026-11-25T02:59:59.602304+00:00","order":-182},{"title":"Video #181","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051375.webp","link":"https://t.me/Vle_hub_bot?start=210fwI-a7NR59XoACooozXKUfnAzDLBwJ4HR4OTrB5hyyY","createdAt":"2026-11-24T00:38:19.878262+00:00","order":-181},{"title":"Video #180","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000051716.webp","link":"https://t.me/Vle_hub_bot?start=206VRSf_7vuaKtV5LX-KMDT-BxT1fyKoWEutHThXgaryOg","createdAt":"2026-11-24T00:38:06.072389+00:00","order":-180},{"title":"Video #179","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/j9qta3a-mwrtlvde.webp","link":"https://t.me/Vle_hub2_bot?start=135-Td2Ic3hUXDJx7VKUwE6M81QBeqsJZxxN25USpOcaOc","createdAt":"2026-11-24T00:37:50.644951+00:00","order":-179},{"title":"Video #178","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/xmhkglw-mwrtn6pr.webp","link":"https://t.me/Vle_hub2_bot?start=1376-jjp4Wcsb55i3srOYkdAajCYIoSLMZWe9RPmAPeQcY","createdAt":"2026-11-24T00:37:39.146049+00:00","order":-178},{"title":"Video #176","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/v8lin2b-mwrtry8e.webp","link":"https://t.me/Vle_hub2_bot?start=139k0vOopjAP9UTqKxiLmuxHnLrnISuyJNKihsCeoz7dW4","createdAt":"2026-11-24T00:37:16.312391+00:00","order":-176},{"title":"Video #175","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/k4q2eva-mwrthqoo.webp","link":"https://t.me/Vle_hub2_bot?start=1320lrw0H1RBmlR9NoN1wQ9WoW81Eo15Hc7gGi28C1AuwU","createdAt":"2026-11-24T00:37:04.74194+00:00","order":-175},{"title":"Video #167 · 8fe02331","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/7iq26ee-mwrsws94.webp","link":"https://t.me/Vle_hub2_bot?start=131ywwO03U77Qvtdl47yvJe_S9C6-q-hJjKMAt2u7Ovxf4","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-174},{"title":"Video #168 · c1bdf57c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/yhk9jaa-mwrsvasn.webp","link":"https://t.me/Vle_hub2_bot?start=129n9DcFyksh3rEt2YF_V2H1aguyLWhTdDIxZDSkwK_qIk","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-173},{"title":"Video #169 · 54daa999","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/g2s6jkk-mwss422t.jpg","link":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050925.webp","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-172},{"title":"Video #170 · 1e37aa5a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050925.webp","link":"https://t.me/Vle_hub2_bot?start=125IgEXofdKMdrtxAoQQgGs1NhPXwCXZZ4_yFgfGp97dSs","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-171},{"title":"Video #171 · 35d448ae","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/i6dssd9-mwrslyrs.jpg","link":"https://t.me/Vle_hub2_bot?start=123-INFBUy2uHTavV77Crfkr4rffvtU2RXQsepNoljBqV0","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-170},{"title":"Video #172 · 7499427c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050198.webp","link":"https://t.me/Vle_hub_bot?start=162-J5KKwF7dUMhKP3vtaarTykFoj4EcK9DBrK_65ieP08","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-169},{"title":"Video #173 · 31369b9e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050196.webp","link":"https://t.me/Vle_hub_bot?start=164pyt_hAFw6YOZ3CVG8RfDRcHlFhCQRspMhvIJgzQMxXA","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-168},{"title":"Video #174 · 974cc031","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050194.webp","link":"https://t.me/Vle_hub_bot?start=166UiNbpPlvM2c4hp7LhzCrQHFnEDeusw8elCJsfor-Y_o","createdAt":"2026-11-22T12:51:08.02706+00:00","order":-167},{"title":"Video #162 · 983a7f4e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050192.webp","link":"https://t.me/Vle_hub_bot?start=168oS2piH7NKGxXZHtEq5tDV1fA16jEmdsUxOIxUpKRPuY","createdAt":"2026-11-20T04:04:12.647719+00:00","order":-166},{"title":"Video #163 · 6e19287e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050189.webp","link":"https://t.me/Vle_hub_bot?start=170brV6jrZwqAm60YjUNBtDQFvAhz6X52481CjJSRhDBFg","createdAt":"2026-11-20T04:04:12.647719+00:00","order":-165},{"title":"Video #164 · 5f2e899a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050187.webp","link":"https://t.me/Vle_hub_bot?start=172fpsYomwi15HicmE_vtYgfmIbxHc-dtJpRZb2LXDecpY","createdAt":"2026-11-20T04:04:12.647719+00:00","order":-164},{"title":"Video #165 · 39cf9de3","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050184.webp","link":"https://t.me/Vle_hub_bot?start=174vfWqPb0fYtcaKPsIAS2pDARZHW8wZL94dZqIi8rohhE","createdAt":"2026-11-20T04:04:12.647719+00:00","order":-163},{"title":"Video #166 · c507c867","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050167.webp","link":"https://t.me/Vle_hub_bot?start=177ar3ETzuHt0I5XVUd90bloQjKBnOUUe-IcIMubP1y8ng","createdAt":"2026-11-20T04:04:12.647719+00:00","order":-162},{"title":"Video #157 · 03f380cc","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050165.webp","link":"https://t.me/Vle_hub_bot?start=179ssXxiITLgPW1nbxHSPeT1A4d21E8hoyTNuBh8Mz_I7o","createdAt":"2026-11-17T06:36:58.387651+00:00","order":-161},{"title":"Video #158 · 39e69f53","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050163.webp","link":"https://t.me/Vle_hub_bot?start=181rXsi_lOpJc4-HinJ2UQ9AFjlavydiUduB92nX4OAic4","createdAt":"2026-11-17T06:36:58.387651+00:00","order":-160},{"title":"Video #159 · b2ecaf4e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050160.webp","link":"https://t.me/Vle_hub_bot?start=183iX5UryNKk5uqa5ImKsI1MbOqjV_oELFnPj4E_GUw-Oo","createdAt":"2026-11-17T06:36:58.387651+00:00","order":-159},{"title":"Video #160 · 7e285533","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050158.webp","link":"https://t.me/Vle_hub_bot?start=185es8b8IaYA7cT2g1Te7-zjz5YJxC3JNuR14aETjsqkJQ","createdAt":"2026-11-17T06:36:58.387651+00:00","order":-158},{"title":"Video #161 · 6a4d0612","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050156.webp","link":"https://t.me/Vle_hub_bot?start=187YJB69A7p1MPNW1S3KFuhpcOY6cvEMx6ZEcx8DFEKDnI","createdAt":"2026-11-17T06:36:58.387651+00:00","order":-157},{"title":"Video #152 · b7ab007e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050150.webp","link":"https://t.me/Vle_hub_bot?start=189Dx5mUVSiC45kRg9OsDQnwBKige2o6ZdNNPorDKhS3iE","createdAt":"2026-11-16T08:28:08.054189+00:00","order":-156},{"title":"Video #153 · 43ac03ab","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050153.webp","link":"https://t.me/Vle_hub_bot?start=1918kSEQZ08Tx02mjREFrb9r7FB_ltoqhBXYIZ7usKiVoA","createdAt":"2026-11-16T08:28:08.054189+00:00","order":-155},{"title":"Video #154 · 306f9d35","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050148.webp","link":"https://t.me/Vle_hub_bot?start=193QZZt1kUCd2nkVKlmMPWGJwUf3Rba16QUmMvkEk4PVOU","createdAt":"2026-11-16T08:28:08.054189+00:00","order":-154},{"title":"Video #155 · 8aebea08","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050135.webp","link":"https://t.me/Vle_hub_bot?start=1958sp3AQNMT3qL3JFtazDtT0ACujYO_Z8vuWGqJ9UNUDI","createdAt":"2026-11-16T08:28:08.054189+00:00","order":-153},{"title":"Video #156 · 0bd77bbb","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050386.webp","link":"https://t.me/Vle_hub_bot?start=196SuzTHUQ_K3nyZpTg3w3KuTbPot0DsuC3V4gyyBzRiCM","createdAt":"2026-11-16T08:28:08.054189+00:00","order":-152},{"title":"Video #147 · 17863627","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000050282.webp","link":"https://t.me/Vle_hub_bot?start=1984EBOqomBV-IG85XLvixP1DmMdvvlNllO5eQWfMsKXLE","createdAt":"2026-11-14T12:23:50.012935+00:00","order":-151},{"title":"Video #148 · cc99131c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/715rcty-mwgc88qx.webp","link":"https://t.me/Vle_hub2_bot?start=1200qQ7tFYDO6WNB-1nhoVL6sx3hove6Z6HnFX3wJHWTOU","createdAt":"2026-11-14T12:23:50.012935+00:00","order":-150},{"title":"Video #149 · e160e91b","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049323.webp","link":"https://t.me/Vle_hub2_bot?start=118NSlnkl9jTC-UZyM3-hJNLtlBU0dDRejA6xH4noGpRfQ","createdAt":"2026-11-14T12:23:50.012935+00:00","order":-149},{"title":"Video #150 · 26a1aaa7","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049326.webp","link":"https://t.me/Vle_hub2_bot?start=117H9pKDANbkxZdlUfRfrUel93wcdYvhM2MLhsN08vDC9o","createdAt":"2026-11-14T12:23:50.012935+00:00","order":-148},{"title":"Video #151 · e21a088d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049328.webp","link":"https://t.me/Vle_hub2_bot?start=115ZH1wvghyM3xbQSVfSCMJoBt3ETXvN17N5iNnA_fAVsI","createdAt":"2026-11-14T12:23:50.012935+00:00","order":-147},{"title":"Video #142 · 41fcf37e","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049331.webp","link":"https://t.me/Vle_hub2_bot?start=112d_AQilXNdX-N20iMIXPvODcUjtdbEsYtRVrph7D3l0o","createdAt":"2026-11-13T03:20:29.072314+00:00","order":-146},{"title":"Video #143 · be918e85","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049339.webp","link":"https://t.me/Vle_hub2_bot?start=110QqoKVHuyYZOyZhX5JTiQrQApAAWlwTAA62NZVPMTdvg","createdAt":"2026-11-13T03:20:29.072314+00:00","order":-145},{"title":"Video #144 · 1d75d182","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049341.webp","link":"https://t.me/Vle_hub2_bot?start=10891huX4ORv-wOXYR6WoULrxj0etP8NhRDY_Jpn2WVHf4","createdAt":"2026-11-13T03:20:29.072314+00:00","order":-144},{"title":"Video #145 · 0e7d7843","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049343.webp","link":"https://t.me/Vle_hub2_bot?start=106_YD9sZh-5jiCr8unTTNUn_Wlm0w3qw9LyzpYAa4CJRI","createdAt":"2026-11-13T03:20:29.072314+00:00","order":-143},{"title":"Video #146 · e0c4b5d4","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000049345.webp","link":"https://t.me/Vle_hub2_bot?start=104DhYCC3XOA5jno9t63QUkTPdbX734l2rk3Prtz_Qkxhc","createdAt":"2026-11-13T03:20:29.072314+00:00","order":-142},{"title":"Video #136 · a60b256a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048513.webp","link":"https://t.me/Vle_hub_bot?start=159cwuP85xBpnI7PvXKcoOsC2HTmMuIfYqwSAkmfBEnIzI","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-141},{"title":"Video #137 · ebcc9c4c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048499.webp","link":"https://t.me/Vle_hub_bot?start=157dmmD5pzrx4Ikv5XdSqoXHCevxWSv7vtogEGnnSFVcGU","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-140},{"title":"Video #138 · c385b59a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048503.webp","link":"https://t.me/Vle_hub_bot?start=156a145ciCtqbUeET36BhvI8skAa9vhV1IjqAostyfF8OY","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-139},{"title":"Video #139 · b7a81f9c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048505.webp","link":"https://t.me/Vle_hub_bot?start=1542QjvIgWvHGnGHx5rTFWayZcyhzB-zJKAePVHmMxbYHU","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-138},{"title":"Video #140 · 13088560","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048510.webp","link":"https://t.me/Vle_hub_bot?start=152Y6tO2tWjUSEbBdbILtYutZ0xPlxqUbYpL9q0ijGXI9k","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-137},{"title":"Video #141 · d52016a2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000048534.webp","link":"https://t.me/Vle_hub_bot?start=147bAycVYW6RLc-JOhftvhsSXcO4pE-fbaQgxEadOGsb44","createdAt":"2026-11-10T13:29:39.242171+00:00","order":-136},{"title":"Video #130 · e80aaafe","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047964.webp","link":"https://t.me/Vle_hub2_bot?start=103mrPvFqNvW8jldnr5VcKW-E9_Uwy7GZBapZmXyZqDd9U","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-135},{"title":"Video #131 · 26fc58dd","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047966.webp","link":"https://t.me/Vle_hub2_bot?start=101zyWoLkjAg2-zsUP9XwcpxEUNs9iPaomXuWzansskPYU","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-134},{"title":"Video #132 · ff2cb329","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047968.webp","link":"https://t.me/Vle_hub2_bot?start=99kTdhDM9-KpvvQtBrB_zQSiot2WmDbQjwExWI3oe_Y4c","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-133},{"title":"Video #133 · 488171c2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047970.webp","link":"https://t.me/Vle_hub2_bot?start=970K1SB0b14Z57soL_SbYBJnGE4AXl_7uWIcIRc6P0AYk","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-132},{"title":"Video #134 · b58fa6ec","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047974.webp","link":"https://t.me/Vle_hub2_bot?start=95BRDRsf2kYLoBlDSp0FknpaCSRaBJWM0P3b4_0g89W5c","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-131},{"title":"Video #135 · 87e3870b","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047977.webp","link":"https://t.me/Vle_hub2_bot?start=92PnIDL531xdQaUk2xCfxhpQ9x4wislTYmTFIK7vzxI8I","createdAt":"2026-11-08T03:29:00.096191+00:00","order":-130},{"title":"Video #125 · feb752a2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047979.webp","link":"https://t.me/Vle_hub2_bot?start=91kziwgUTw4w5SjS215M0TJbK0j8Xp9n5Jx-H5X-pxp7c","createdAt":"2026-11-06T05:09:57.507538+00:00","order":-129},{"title":"Video #126 · 48cebfee","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047981.webp","link":"https://t.me/Vle_hub2_bot?start=890Yni9ygZfdlRxNSd6IXVuRd3FLJ-XsrpXnS6N2WbUO8","createdAt":"2026-11-06T05:09:57.507538+00:00","order":-128},{"title":"Video #127 · 665f8d81","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047983.webp","link":"https://t.me/Vle_hub2_bot?start=87KHa0I7VrXO6jRmfHI4qwM0ynhHS1ZuTTkP3hvZfrP_8","createdAt":"2026-11-06T05:09:57.507538+00:00","order":-127},{"title":"Video #128 · 066f2758","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047985.webp","link":"https://t.me/Vle_hub2_bot?start=85I8JbMBCW1r3q5r_0hUJ4j9gdmaOFn5oiBazxE9aF224","createdAt":"2026-11-06T05:09:57.507538+00:00","order":-126},{"title":"Video #129 · f0fedfe8","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047987.webp","link":"https://t.me/Vle_hub2_bot?start=83egPu5BkTdXNo1y9_-vpr8u-UxV7ZPz44fDTQBs2_n_A","createdAt":"2026-11-06T05:09:57.507538+00:00","order":-125},{"title":"Video #119 · 6dfa9245","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046885.webp","link":"https://t.me/Vle_hub2_bot?start=74VLA9fYJvWAu2mxQw2Gi2plwF6f6_tPT8QqXFJtS5ODQ","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-124},{"title":"Video #120 · 390ccc3a","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046887.webp","link":"https://t.me/Vle_hub2_bot?start=77Y1APCuPfrYjxrBFLsM8x7ip3D2IZID-ydS_vjQi7FUM","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-123},{"title":"Video #121 · b6d89d33","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046889.webp","link":"https://t.me/Vle_hub2_bot?start=78UYAAb8Nrzc_83GUoO-bx1nY-EP8jdeaiYI2e9OI8Iuk","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-122},{"title":"Video #122 · 21160830","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047066.webp","link":"https://t.me/Vle_hub2_bot?start=81CRrjmPM3sEFWxcAgCaWW-dEQWOPGgExNFCEmiVtdnVs","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-121},{"title":"Video #123 · 10078252","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047062.webp","link":"https://t.me/Vle_hub_bot?start=144FX3HMbpjiZF307OeQB_2qrr6HrdGyl0sECmhoxW3vR0","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-120},{"title":"Video #124 · 3a3f176c","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047060.webp","link":"https://t.me/Vle_hub_bot?start=142PjbPPqmTjIOnUmC2TpgfGWHJXaWXVAr8ox8eD48jMAk","createdAt":"2026-11-03T11:51:47.953574+00:00","order":-119},{"title":"Video #114 · 40d027b2","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047058.webp","link":"https://t.me/Vle_hub_bot?start=140bmc8j32fnsxjlkn16G_C7yC3EyWtG5LXGyR-bZKD69A","createdAt":"2026-11-02T16:48:20.037067+00:00","order":-118},{"title":"Video #115 · 173620ee","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047056.webp","link":"https://t.me/Vle_hub_bot?start=139k0vOopjAP9UTqKxiLmuxHnLrnISuyJNKihsCeoz7dW4","createdAt":"2026-11-02T16:48:20.037067+00:00","order":-117},{"title":"Video #116 · 4535572b","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047054.webp","link":"https://t.me/Vle_hub_bot?start=136x0NTDLUxUqqgh5dMiY8clfKeIHghcYPt9GfT-0be2VU","createdAt":"2026-11-02T16:48:20.037067+00:00","order":-116},{"title":"Video #117 · 9963fcbe","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047051.webp","link":"https://t.me/Vle_hub_bot?start=135-Td2Ic3hUXDJx7VKUwE6M81QBeqsJZxxN25USpOcaOc","createdAt":"2026-11-02T16:48:20.037067+00:00","order":-115},{"title":"Video #118 · 5d0668c1","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000047047.webp","link":"https://t.me/Vle_hub_bot?start=133psNf5ZopvfI1Az7V33sHXk_MoCx10pi9GnDXVnoJVcI","createdAt":"2026-11-02T16:48:20.037067+00:00","order":-114},{"title":"Video #107 · 0d74607d","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/c64ciyd-mvxod820.jpg","link":"https://t.me/Vle_hub_bot?start=117H9pKDANbkxZdlUfRfrUel93wcdYvhM2MLhsN08vDC9o","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-113},{"title":"Video #108 · 7fae1bd6","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046666.webp","link":"https://t.me/Vle_hub_bot?start=119VMHj5cN2iUgdkeJK0ROHrVFYvP7txeWRbCLJdfsVhgQ","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-112},{"title":"Video #109 · 1fab6dd9","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046669.webp","link":"https://t.me/Vle_hub_bot?start=1213vnM7jndz_5n9HWF6WBsgLgFjULfkoj6Ad8cU-EOzVk","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-111},{"title":"Video #110 · becf2039","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046678.webp","link":"https://t.me/Vle_hub_bot?start=123-INFBUy2uHTavV77Crfkr4rffvtU2RXQsepNoljBqV0","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-110},{"title":"Video #111 · ae1df807","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046683.webp","link":"https://t.me/Vle_hub_bot?start=125IgEXofdKMdrtxAoQQgGs1NhPXwCXZZ4_yFgfGp97dSs","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-109},{"title":"Video #112 · 95267fb9","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046692.webp","link":"https://t.me/Vle_hub_bot?start=128m2nh_eTPy8iLLvts-lGqV66xFgSQhUopA22L_r_hC7w","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-108},{"title":"Video #113 · a125ebc7","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046701.webp","link":"https://t.me/Vle_hub_bot?start=129n9DcFyksh3rEt2YF_V2H1aguyLWhTdDIxZDSkwK_qIk","createdAt":"2026-11-01T12:06:34.237173+00:00","order":-107},{"title":"Video #106","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/zsghp1j-mvulm1ql.webp","link":"https://t.me/Vle_hub2_bot?start=72lTS5eOJqWqX-mv0fLET4VZsxJxyQh18v89jUH1G03ao","createdAt":"2026-10-30T07:50:30.11017+00:00","order":-106},{"title":"Video #105","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/ygqampd-mvulswui.webp","link":"https://t.me/Vle_hub2_bot?start=62hexjvKmsgjdt57sVrBnurFEdAEKPfh4KilUXDTpeDPk","createdAt":"2026-10-30T07:50:13.392363+00:00","order":-105},{"title":"Video #104","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/8e96l0m-mvulxgwj.webp","link":"https://t.me/Vle_hub2_bot?start=72lTS5eOJqWqX-mv0fLET4VZsxJxyQh18v89jUH1G03ao","createdAt":"2026-10-30T07:49:57.071883+00:00","order":-104},{"title":"Video #103","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/uicj3fk-mvumbw8s.webp","link":"https://t.me/Vle_hub2_bot?start=69CpU6FCpsEdNf-wYkCJOUccGP1kmpdUFDKwx4d9hydsw","createdAt":"2026-10-30T07:49:41.990912+00:00","order":-103},{"title":"Video #102","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/l1rziqr-mvumk8q6.webp","link":"https://t.me/Vle_hub2_bot?start=72lTS5eOJqWqX-mv0fLET4VZsxJxyQh18v89jUH1G03ao","createdAt":"2026-10-30T07:49:21.882875+00:00","order":-102},{"title":"Video #101","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/4rtl8af-mvuml33b.webp","link":"https://t.me/Vle_hub2_bot?start=72lTS5eOJqWqX-mv0fLET4VZsxJxyQh18v89jUH1G03ao","createdAt":"2026-10-30T07:49:06.831945+00:00","order":-101},{"title":"Video #100","image":"https://raw.githubusercontent.com/taskgain41-ux/image-vault/main/uploads/1000046085.webp","link":"https://t.me/Vle_hub_bot?start=116KTGVv36gL3YNHCrcqZp00JzGPejU6aDHZMzk2JApLtg","createdAt":"2026-10-28T17:53:29.42947+00:00","order":-100}]</script>
+  <script>
+    (() => {
+      "use strict";
+      const videos = JSON.parse(document.getElementById("catalog-data").textContent);
+      const assets = {
+        logo: "https://lkvtzqmqipoumivffzbt.supabase.co/storage/v1/object/public/logos/1794051594622-pgyb8t8gu7g.png",
+        banner: "https://lkvtzqmqipoumivffzbt.supabase.co/storage/v1/object/public/logos/1778825107585-8g42kqh1d4o.webp"
+      };
+      const grid = document.getElementById("videoGrid");
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+      const sortSelect = document.getElementById("sortSelect");
+      const emptyState = document.getElementById("emptyState");
+      const collator = new Intl.Collator("bn", { numeric: true, sensitivity: "base" });
+      const formatNumber = (value) => new Intl.NumberFormat("bn-BD").format(value);
+
+      function isTelegram(value) {
+        try { return new URL(value).hostname.toLowerCase() === "t.me"; }
+        catch { return false; }
+      }
+      function safeUrl(value) {
+        try {
+          const url = new URL(value);
+          return url.protocol === "https:" ? url.href : "#";
+        } catch { return "#"; }
+      }
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[char]);
+      }
+      function videoNumber(title, index) {
+        const match = String(title).match(/#\s*(\d+)/);
+        return match ? `#${match[1]}` : `#${String(index + 1).padStart(2, "0")}`;
+      }
+      function formatDate(value) {
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "";
+        return new Intl.DateTimeFormat("bn-BD", { day: "numeric", month: "short", year: "numeric" }).format(date);
+      }
+      function playIcon() {
+        return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8c0-.8.87-1.28 1.54-.85l9.65 6.2a1 1 0 0 1 0 1.7l-9.65 6.2A1 1 0 0 1 8 18.2V5.8Z"/></svg>';
+      }
+      function telegramIcon() {
+        return '<svg class="telegram-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.6 18.2 20c-.24 1.1-.88 1.36-1.78.85l-4.92-3.62-2.38 2.3c-.26.27-.49.5-1 .5l.36-5.01 9.1-8.22c.4-.36-.09-.56-.62-.2L5.72 13.68.9 12.17c-1.05-.33-1.07-1.05.22-1.56L19.96 3.3c.87-.32 1.63.2 1.44 1.3Z"/></svg>';
+      }
+      function downloadIcon() {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>';
+      }
+      function cardMarkup(video, index) {
+        const link = safeUrl(video.link);
+        const image = safeUrl(video.image);
+        const title = escapeHtml(video.title);
+        const telegram = isTelegram(video.link);
+        const type = telegram ? "TELEGRAM" : "EXTERNAL";
+        const action = telegram ? "Telegram-এ দেখুন" : "লিংক খুলুন";
+        const date = escapeHtml(formatDate(video.createdAt));
+        return `
+          <article class="video-card">
+            <a class="card-image${image === "#" ? " image-failed" : ""}" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" aria-label="${title} — ${action}">
+              <img src="${escapeHtml(image)}" alt="${title}" loading="${index < 4 ? "eager" : "lazy"}" decoding="async">
+              <span class="card-number">${escapeHtml(videoNumber(video.title, index))}</span>
+              <span class="card-type">${telegram ? telegramIcon() : "↗"}${type}</span>
+              <span class="card-play" aria-hidden="true">${playIcon()}</span>
+            </a>
+            <div class="card-body">
+              <div class="card-meta"><span class="date">${date || "ভিডিও"}</span><span>${telegram ? "VLE HUB" : "লিংক"}</span></div>
+              <h3 title="${title}">${title}</h3>
+              <div class="card-actions">
+                <a class="watch-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">
+                  <span class="watch-label">${telegram ? telegramIcon() : '<svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'}<span>${action}</span></span>
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                ${telegram ? `<a class="download-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" title="Telegram খুলে ফাইল ডাউনলোড করুন" aria-label="Telegram-এ খুলে ${title} ডাউনলোড করুন">${downloadIcon()}<span class="download-text">ডাউনলোড</span></a>` : ""}
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function showHeroImages() {
+        if (!videos.length) return;
+        const main = videos[0];
+        const second = videos[Math.min(1, videos.length - 1)];
+        const heroImage = document.getElementById("heroImage");
+        const miniImage = document.getElementById("heroMiniImage");
+        heroImage.src = safeUrl(main.image);
+        miniImage.src = safeUrl(second.image);
+        document.getElementById("heroVideoTitle").textContent = main.title;
+        document.getElementById("heroPosterLink").href = safeUrl(main.link);
+        [heroImage, miniImage].forEach((img) => img.addEventListener("error", () => img.classList.add("is-broken"), { once: true }));
+      }
+
+      let activeFilter = "all";
+      function updateCatalog() {
+        const query = searchInput.value.trim().toLocaleLowerCase("bn-BD");
+        const sort = sortSelect.value;
+        let results = videos.filter((video) => {
+          const typeMatches = activeFilter === "all" || (activeFilter === "telegram" ? isTelegram(video.link) : !isTelegram(video.link));
+          const text = `${video.title} ${video.link}`.toLocaleLowerCase("bn-BD");
+          return typeMatches && (!query || text.includes(query));
+        });
+        results = [...results].sort((a, b) => {
+          const dateA = new Date(a.createdAt).getTime() || 0;
+          const dateB = new Date(b.createdAt).getTime() || 0;
+          if (sort === "oldest") return dateA - dateB || (a.order ?? 0) - (b.order ?? 0);
+          if (sort === "title") return collator.compare(a.title, b.title);
+          return dateB - dateA || (a.order ?? 0) - (b.order ?? 0);
+        });
+        grid.innerHTML = results.map(cardMarkup).join("");
+        grid.querySelectorAll(".card-image img").forEach((img) => {
+          img.addEventListener("error", () => {
+            img.classList.add("is-broken");
+            img.closest(".card-image")?.classList.add("image-failed");
+          }, { once: true });
+        });
+        document.getElementById("resultsCount").textContent = `${formatNumber(results.length)}টি ফলাফল`;
+        emptyState.classList.toggle("is-visible", results.length === 0);
+        searchClear.classList.toggle("is-visible", Boolean(searchInput.value));
+      }
+
+      const telegramLinks = new Set(videos.filter((video) => isTelegram(video.link)).map((video) => video.link));
+      const otherLinks = videos.filter((video) => !isTelegram(video.link)).length;
+      document.getElementById("statVideos").textContent = formatNumber(videos.length);
+      document.getElementById("statLinks").textContent = formatNumber(telegramLinks.size);
+      document.getElementById("totalCount").textContent = formatNumber(videos.length);
+      document.getElementById("allFilterCount").textContent = formatNumber(videos.length);
+      document.getElementById("telegramFilterCount").textContent = formatNumber(videos.length - otherLinks);
+      document.getElementById("otherFilterCount").textContent = formatNumber(otherLinks);
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      const logo = document.getElementById("brandLogo");
+      logo.addEventListener("load", () => {
+        logo.hidden = false;
+        logo.previousElementSibling.hidden = true;
+      }, { once: true });
+      logo.addEventListener("error", () => logo.remove(), { once: true });
+      logo.src = safeUrl(assets.logo);
+      const banner = document.getElementById("supportBanner");
+      banner.addEventListener("error", () => banner.classList.add("is-broken"), { once: true });
+      banner.src = safeUrl(assets.banner);
+      showHeroImages();
+      updateCatalog();
+
+      searchInput.addEventListener("input", updateCatalog);
+      searchClear.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); updateCatalog(); });
+      sortSelect.addEventListener("change", updateCatalog);
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          document.querySelectorAll("[data-filter]").forEach((item) => {
+            const active = item === button;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          updateCatalog();
+        });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+          event.preventDefault(); searchInput.focus();
+        }
+        if (event.key === "Escape" && document.activeElement === searchInput) {
+          searchInput.value = ""; updateCatalog(); searchInput.blur();
+        }
+      });
+      const backTop = document.getElementById("backTop");
+      window.addEventListener("scroll", () => backTop.classList.toggle("is-visible", window.scrollY > 550), { passive: true });
+    })();
+  </script>
+</body>
+</html>
