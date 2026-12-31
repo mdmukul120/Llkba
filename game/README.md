@@ -62,3 +62,12 @@ cd game && python3 -m http.server 8000
 - `index.html` — গেমের পেজ (style.css লিংক, বাংলা টাইটেল, ফ্যাভিকন)
 - `style.css` — মূল ডিজাইন + নতুন সৌন্দর্য-আপগ্রেড
 - `js/6bdb0cd775.js` — গেম ইঞ্জিন (১৭ ক্যারেক্টার, পিকার, বাংলা অনুবাদ)
+
+## লাইভ লিংক (Vercel) 🌐
+
+**https://mukul-game.vercel.app**
+
+- Vercel প্রজেক্ট: `mukul-game` (GitHub repo `mdmukul120/Llkba`, root directory `game/`)
+- ডিপ্লয় সূত্র: branch `arena/9574224f-llkba`, commit `9f74a262d`
+- আপডেট দ্বিতীয়বার ডিপ্লয় করতে: কোড চেঞ্জ করে GitHub-এ পুশ দিয়ে Vercel ড্যাশবোর্ড থেকে
+  ওই branch দিয়ে নতুন ডিপ্লয়মেন্ট দিন, অথবা এজেন্টকে বলুন "redeploy করো"।
