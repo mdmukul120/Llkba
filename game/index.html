@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- Copyright 2026 Usertack. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>addEventListener("error",function(e){var t=e.target,n;if((t.src||t.rel=="stylesheet"&&t.href||"").indexOf(location.origin+"/")==0&&t.tagName!="IMG"){n=+sessionStorage.retry||0;if(n<4){sessionStorage.retry=n+1;setTimeout(function(){location.reload()},1500)}}},true)</script>
+<title>Tape Tennis Cricket 27 | টেপ টেনিস ক্রিকেট ২৭</title>
+<meta name="description" content="Street cricket in a narrow Dhaka lane, on a rooftop, a para field or a winter paddy field. Draw a line in the mud for your number, then bat, bowl and field. In any browser, on phones and computers.">
+<meta property="og:title" content="Tape Tennis Cricket 27">
+<meta property="og:description" content="পাড়ার ক্রিকেট, সোজা ফোনে। Street cricket in your browser, nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ttcricket.win/">
+<meta property="og:image" content="https://ttcricket.win/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boys playing tape tennis cricket in a Dhaka lane">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0f16">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23c2241b'/><path d='M32 10 Q52 50 32 90' stroke='%23ffe9e4' stroke-width='6' fill='none'/><path d='M68 10 Q48 50 68 90' stroke='%23ffe9e4' stroke-width='6' fill='none'/></svg>">
+<link rel="preload" href="font/barlow-900i.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="fonts-b603e1b2df.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"><div id="app">
+  <canvas id="gl" aria-label="The lane"></canvas>
+  <div id="slow" aria-hidden="true"></div><svg id="trail" aria-hidden="true"><defs><linearGradient id="soft" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9f43b" stop-opacity=".13"/><stop offset=".85" stop-color="#d9f43b" stop-opacity="0"/></linearGradient></defs><g fill="url(#soft)"><path/><path/><path/><path/><path/><path/><path/></g><polyline/></svg>
+  <div id="bubbles" aria-live="polite"></div>
+
+  <div id="dusk" aria-hidden="true"></div>
+  <div id="hud">
+    <button id="score" class="slate" aria-label="Open the scorecard">
+      <span class="row1"><i id="sNum"></i><b id="sName"></b><em id="sRuns"></em></span>
+      <span class="row2"><span id="sBalls"></span><span id="sBowl"></span></span>
+      <span class="row3" id="sBest"></span>
+    </button>
+    <button id="menu" class="cap blue" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><span class="k"><kbd>Esc</kbd></span></button>
+    <button id="eye" class="cap blue" aria-label="Change the view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8.500 8.500 0 0 1 15-2M20 3v4.500h-4.500M20 15a8.500 8.500 0 0 1-15 2M4 21v-4.500h4.500"/><circle cx="12" cy="12" r="2.400"/></svg><span class="k"><kbd>V</kbd></span></button>
+    <div id="shout" role="status"><b></b><span></span></div>
+    <div id="note" class="slate"><b></b><span></span></div>
+    <p id="hint"></p>
+    <button id="ready" class="tape red">Ready<span class="k"><kbd>Space</kbd></span></button>
+    <button id="skip" class="tape white">Skip to my turn<span class="k"><kbd>K</kbd></span></button>
+    <div id="stick" role="img" aria-label="Aim the shot"><b></b><i></i></div>
+    <div id="duo"><button class="cap red" data-b="loft"><span class="t">Lofted</span><span class="k"><kbd>J</kbd></span></button><button class="cap blue" data-b="def"><span class="t">Defend</span><span class="k"><kbd>K</kbd></span></button></div>
+    <div id="tim" aria-hidden="true"></div>
+    <button id="run" class="cap red big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg><span class="t">Run</span><span class="k"><kbd>Space</kbd></span></button>
+    <button id="dive" class="cap red big off"><span class="t">Dive</span><span class="k"><kbd>Space</kbd><kbd>Space</kbd></span></button>
+    <button id="catch" class="cap gold big"><span class="t">Catch</span><span class="k"><kbd>Space</kbd></span></button>
+  <div id="throwTo"><button class="cap red big" data-end="bat"><span class="t">Batter’s<br>end</span><span class="k"><kbd>Space</kbd></span></button><button class="cap blue big" data-end="bowl"><span class="t">Bowler’s<br>end</span><span class="k"><kbd>Space</kbd><kbd>Space</kbd></span></button></div>
+    <div id="balls" role="group" aria-label="Choose a ball"></div>
+    <button id="fieldBtn" class="cap green big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="9" r="2.2"/><circle cx="10" cy="17" r="2.2"/><path d="M13 5.5l3 1M15.500 15.500l2-3.500"/></svg><span class="t">Field</span><span class="k"><kbd>F</kbd></span></button>
+    <div id="perf"></div>
+  </div>
+
+  <section id="home">
+    <h1 class="logo"><b>Tape Tennis</b><b>Cricket <u>27</u></b><span></span></h1>
+    <div class="bar"><button id="me" class="chip"><i></i><span></span></button><button id="shop" class="ic" aria-label="Store"><svg viewBox="0 0 24 24"><path d="M4.800 4h14.400L21 9H3zM3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M4.800 12v8h14.400v-8M9.500 20v-4.500h5V20"/></svg><b>Store</b></button><button id="top" class="ic" aria-label="Leaderboard"><svg viewBox="0 0 24 24"><path d="M7 4h10v5.500a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.300 4.800 3.900 5.200M17 6h3.500c0 3-1.300 4.800-3.900 5.200M12 14.500V18M8 20.500h8M9.500 20.500c0-1.700.9-2.500 2.500-2.500s2.500.8 2.500 2.500"/></svg><b>Leaderboard</b></button><button id="how" class="ic" aria-label="How to play"><svg viewBox="0 0 24 24"><path d="M8.300 8.800a3.800 3.800 0 1 1 5.600 3.300c-1.300.8-1.900 1.500-1.900 2.900"/><path d="M12 19.200v.1" stroke-width="3"/></svg></button><button id="set" class="ic" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="6.600"/><path d="M12 2.800v2.700M12 18.500v2.700M2.800 12h2.700M18.500 12h2.700M5.500 5.500l1.900 1.900M16.600 16.600l1.900 1.900M18.500 5.500l-1.900 1.900M7.400 16.600l-1.900 1.900"/></svg></button><button id="acc" class="ic"></button></div>
+    <div class="dock"><button id="back" class="pill"></button><div id="where" role="radiogroup"></div><div class="act"><button id="cont" class="cta"><div dir="auto"><b></b><small></small></div><span class="k"><kbd>Enter</kbd></span><svg viewBox="0 0 24 24"><path d="M4 4l9 8-9 8zM12 4l9 8-9 8z"/></svg></button><button id="new" class="sq w"></button><button id="play" class="cta"><div dir="auto"><b></b><small></small></div><span class="k"><kbd>Enter</kbd></span><svg viewBox="0 0 24 24"><path d="M4 4l9 8-9 8zM12 4l9 8-9 8z"/></svg></button><button id="pals" class="sq" aria-label="Play with friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.300"/><path d="M2.800 19.500c.3-3.900 2.800-5.900 6.200-5.900s5.900 2 6.200 5.900M15.800 4.900a3.300 3.300 0 0 1 0 6.200M18 14.300c1.900.8 3 2.600 3.200 5.200"/></svg><span></span></button><button id="opts" class="sq" aria-label="Match options"><svg viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></div></div>
+    <footer class="made"><a href="https://usertack.com" target="_blank" rel="noopener">© 2026 <b>Usertack</b></a></footer>
+  </section>
+
+  <section id="store" class="off" tabindex="-1" aria-label="Store" data-own>
+    <div id="dark3"></div>
+    <header class="top3 fade3"><button id="sback" class="ic"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2></h2><div class="tabs3" role="tablist"><button role="tab" aria-selected="true"></button></div><button class="ic who3"></button></header>
+    <div id="rack" class="fade3" role="group"></div>
+    <div id="info" class="fade3" aria-live="polite"></div>
+    <div id="look" role="dialog"><div id="ln"></div><p id="lh" dir="auto"></p><button id="lx" class="ic"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lz"><button class="ic" data-z="1">+</button><button class="ic" data-z="-1">−</button></div><div id="lb"><button class="ic" id="lturn"><svg viewBox="0 0 24 24"><path d="M4 12a8 4 0 0 1 14-2.700M20 12a8 4 0 0 1-14 2.700M18 5v4.300h-4.300M6 19v-4.300h4.300"/></svg><span></span></button></div></div>
+  </section>
+
+  <section id="draw" aria-label="Draw a line for your batting number">
+    <canvas></canvas><div id="tags"></div><img id="dBat" src="ui/bat.webp" alt="" draggable="false"><img id="dStick" src="ui/stick.webp" alt="" draggable="false"><div id="picks"></div>
+    <div id="dMsg" class="slate"><b></b><span></span></div><button id="dGo" class="tape red">Start the match<span class="k"><kbd>Space</kbd></span></button>
+  </section>
+
+  <section id="fielders" aria-label="Move your fielders">
+    <header class="slate"><b>Move your fielders</b><span id="fMsg">Drag anyone to a new spot</span></header>
+    <div id="plan"></div>
+    <footer><button id="fReset" class="tape white">Back to default field</button><button id="fDone" class="tape red">Done<span class="k"><kbd>Enter</kbd></span></button></footer>
+  </section>
+
+  <section id="learn" class="off" role="dialog" aria-modal="true" aria-labelledby="lName">
+    <div class="ghost" aria-hidden="true"></div>
+    <div class="say3"><h2 id="lName"></h2><ol></ol><button class="cta"><div dir="auto"><b></b></div><span class="k"><kbd>Enter</kbd></span><svg viewBox="0 0 24 24"><path d="M4 4l9 8-9 8zM12 4l9 8-9 8z"/></svg></button></div>
+  </section>
+
+  <div id="dim"></div>
+  <div id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div>
+  <div id="veil"></div><div id="pop" role="dialog" aria-modal="true" tabindex="-1"></div><div id="toast" role="status"></div>
+  <div id="load"><div class="shade"></div><h1 class="logo"><b>Tape Tennis</b><b>Cricket <u>27</u></b><span></span></h1><div class="prog"><p><span dir="auto"></span><span></span></p><i></i></div></div>
+  <div id="rip"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc21f"/><stop offset="1" stop-color="#e58a00"/></linearGradient></defs></svg>
+</div></div>
+<script type="module" src="js/6bdb0cd775.js"></script>
+</body>
+</html>
