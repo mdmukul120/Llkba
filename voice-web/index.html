@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d16" />
+    <meta name="description" content="বাংলা লেখা থেকে ৩০টি কণ্ঠে ভয়েস তৈরি করুন।" />
+    <meta property="og:title" content="VoiceZ · বাংলা লেখা থেকে ভয়েস" />
+    <meta property="og:description" content="বাংলা লেখা থেকে ৩০টি কণ্ঠে ভয়েস তৈরি করুন।" />
+    <meta property="og:type" content="website" />
+    <title>VoiceZ · বাংলা লেখা থেকে ভয়েস</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo">▶</span> VoiceZ</div>
+      <a class="ghost" href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">API key নিন ↗</a>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <h1>যা লিখবেন, তা-ই শোনাবে</h1>
+        <p>বাংলা লেখা লিখুন, একটি কণ্ঠ বেছে নিন, তারপর ভয়েস তৈরি করুন। ৩০টি কণ্ঠের মধ্যে থেকে বেছে নিতে পারবেন।</p>
+      </section>
+
+      <section class="card">
+        <label class="field">
+          <span class="label">আপনার Google AI Studio API key</span>
+          <div class="row">
+            <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…" />
+            <button id="toggleKey" class="ghost small" type="button">দেখান</button>
+          </div>
+          <small class="hint">কী আপনার ব্রাউজারে থাকবে এবং শুধু ভয়েস তৈরির সময় পাঠানো হবে। আমরা কী সংরক্ষণ করি না।
+            <button id="forgetKey" class="link" type="button">মুছে ফেলুন</button></small>
+        </label>
+
+        <label class="field">
+          <span class="label">লেখা <span id="count" class="count">0 / 1500</span></span>
+          <textarea id="text" rows="7" maxlength="1500" placeholder="এখানে বাংলা লেখা লিখুন…">আমার নাম VoiceZ। বাংলা লেখাকে স্বাভাবিক কণ্ঠে রূপান্তর করা আমাদের কাজ।</textarea>
+        </label>
+
+        <label class="field">
+          <span class="label">কণ্ঠের ধরন / আবেগ <small>(ঐচ্ছিক)</small></span>
+          <input id="style" type="text" maxlength="200" placeholder="যেমন: শান্ত ও ধীর গতিতে" />
+        </label>
+
+        <div class="field">
+          <span class="label">কণ্ঠ নির্বাচন</span>
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-gender="all" type="button" role="tab">সব</button>
+            <button class="tab" data-gender="f" type="button" role="tab">নারী</button>
+            <button class="tab" data-gender="m" type="button" role="tab">পুরুষ</button>
+          </div>
+          <div id="voices" class="voices" role="radiogroup" aria-label="কণ্ঠ নির্বাচন"></div>
+        </div>
+
+        <div class="actions">
+          <button id="generate" class="primary" type="button">ভয়েস তৈরি করুন</button>
+          <span id="status" class="status" role="status" aria-live="polite"></span>
+        </div>
+
+        <div id="result" class="result" hidden>
+          <audio id="player" controls preload="auto"></audio>
+          <div class="row">
+            <a id="download" class="ghost small" download="voicez.wav">WAV ডাউনলোড</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2>কীভাবে ব্যবহার করবেন</h2>
+        <ol>
+          <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>-তে Gmail দিয়ে ঢুকে “Create API key” চাপুন।</li>
+          <li>কীটি উপরের ঘরে বসান, লেখা লিখুন ও কণ্ঠ বেছে নিন।</li>
+          <li>“ভয়েস তৈরি করুন” চাপুন। শেষ হলে শুনতে বা ডাউনলোড করতে পারবেন।</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">VoiceZ · বাংলা টেক্সট-টু-স্পিচ</footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
