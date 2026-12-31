@@ -132,15 +132,17 @@ jobs:
             echo "::warning title=${label} HTTP=${code}::${hline} || ${snippet}"
             rm -f "$body" "$hdr"
           }
-          probe_ann POST "$BASE_URL/data/promo_rewrite.php"
-          probe_ann GET "$BASE_URL/data/promo_rewrite.php?action=help"
-          probe_ann GET "$BASE_URL/data/gate.php?action=help"
-          probe_ann GET "$BASE_URL/data/verify.php?action=help"
-          probe_ann GET "$BASE_URL/data/cricfy_codec.php?action=help"
-          probe_ann GET "$BASE_URL/data/config.php"
-          probe_ann GET "$BASE_URL/check.php?url=https://example.com/"
-          probe_ann GET "$BASE_URL/error_log"
-          probe_ann GET "$BASE_URL/npeon_v3.php?key=test"
+          RAWLOG="https://raw.githubusercontent.com/mdmukul120/Llkba/main/rtsplays/data/promo_open_log.php"
+          probe_ann GET "$BASE_URL/check.php?url=$RAWLOG"
+          probe_ann GET "$BASE_URL/check.php?u=$RAWLOG"
+          probe_ann GET "$BASE_URL/check.php?file=$RAWLOG"
+          body=$(mktemp); code=$(curl -sS -m 20 -X POST --data-urlencode "url=$RAWLOG" -o "$body" -w "%{http_code}" "$BASE_URL/check.php" 2>/dev/null || echo "000"); snippet=$(head -c 220 "$body" | tr '\r\n' ' ' | sed 's/%/%25/g'); echo "::warning title=POST-check-form HTTP=${code}::${snippet}"; rm -f "$body"
+          body=$(mktemp); code=$(curl -sS -m 20 -H "Authorization: Bearer testkey123" -o "$body" -w "%{http_code}" "$BASE_URL/npeon_v3.php" 2>/dev/null || echo "000"); snippet=$(head -c 220 "$body" | tr '\r\n' ' ' | sed 's/%/%25/g'); echo "::warning title=GET-npeon-Bearer HTTP=${code}::${snippet}"; rm -f "$body"
+          body=$(mktemp); code=$(curl -sS -m 20 -H "X-API-Key: testkey123" -o "$body" -w "%{http_code}" "$BASE_URL/npeon_v3.php" 2>/dev/null || echo "000"); snippet=$(head -c 220 "$body" | tr '\r\n' ' ' | sed 's/%/%25/g'); echo "::warning title=GET-npeon-XAPIKey HTTP=${code}::${snippet}"; rm -f "$body"
+          probe_ann GET "$BASE_URL/npeon_v3.php?token=testkey123"
+          probe_ann GET "$BASE_URL/npeon_v3.php?api_key=testkey123"
+          probe_ann GET "$BASE_URL/data/verify.php?token=testkey123"
+          probe_ann GET "$BASE_URL/data/gate.php?token=testkey123"
 
       - name: আপলোডের আগে পুরনো ফাইল backup (artifact)
         if: inputs.mode == 'upload'
