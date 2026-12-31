@@ -1,13 +1,19 @@
-name: Inject Promo Files to rtsplays.com
+name: Inject Promo Files to Server
 
-# এই workflow GitHub Actions runner (full internet) থেকে rtsplays.com সার্ভারে
-# ফাইল ইনজেক্ট করে। Sandbox-এর সরাসরি egress rtsplays.com-এ নেই, তাই Actions-ই মাধ্যম।
+# এই workflow GitHub Actions runner (full internet) থেকে সার্ভারে
+# ফাইল ইনজেক্ট করে। Sandbox-এর সরাসরি egress থেকে বাইরের হোস্টে
+# connection নেই, তাই Actions-ই মাধ্যম।
 #
 # Modes:
-#   probe  -> শুধু সার্ভারের endpoint গুলো চেক করে (HTTP code + response body)
+#   probe  -> সার্ভারের endpoint গুলো চেক করে (HTTP code + response body)
 #             এবং FTP/SSH secret সেট আছে কিনা দেখায় (value কখনো দেখায় না)।
-#   upload -> FTP secret থাকলে rtsplays/data/ এর ৩টা ফাইল সার্ভারের
-#             data/ ফোল্ডারে আপলোড করে, তারপর যাচাই করে।
+#   upload -> FTP secret থাকলে ফাইলগুলো সার্ভারে আপলোড করে, তারপর যাচাই করে।
+#
+# Targets:
+#   rtsplays.com -> promo_admin.html, promo_open_log.php, promo_toggle.php
+#                   (switch_app.json ওভাররাইট হয় না — লাইভ কনফিগ নিরাপদ)
+#   infobd.buzz  -> উপরের ৩টা + switch_app.json seed (promo_on: false),
+#                   কারণ ওখানে এখনো কোনো সিস্টেম নেই (খালি LiteSpeed root)
 #
 # Upload করতে GitHub repo Settings > Secrets and variables > Actions-এ
 # এই secret গুলো যোগ করো (চ্যাটে পাসওয়ার্ড দিও না):
@@ -25,6 +31,14 @@ on:
         options:
           - probe
           - upload
+      target_domain:
+        description: "কোন সার্ভারে ইনজেক্ট হবে"
+        required: true
+        default: "infobd.buzz"
+        type: choice
+        options:
+          - infobd.buzz
+          - rtsplays.com
       ftp_remote_dir:
         description: "সার্ভারে ফোল্ডার (FTP root থেকে)"
         required: false
@@ -52,12 +66,15 @@ jobs:
       FTP_USER: ${{ secrets.FTP_USER || secrets.FTP_USERNAME }}
       FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       FTP_REMOTE_DIR: ${{ inputs.ftp_remote_dir }}
+      TARGET_DOMAIN: ${{ inputs.target_domain }}
       MODE: ${{ inputs.mode }}
+      BASE_URL: https://${{ inputs.target_domain }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Secret আছে কিনা চেক (value দেখানো হয় না)
         run: |
+          echo "Target: $BASE_URL"
           echo "FTP_HOST set: $HAS_FTP_HOST"
           echo "FTP_USER set: $HAS_FTP_USER"
           echo "FTP_PASSWORD set: $HAS_FTP_PASSWORD"
@@ -81,25 +98,26 @@ jobs:
             echo
             rm -f "$body"
           }
-          probe "https://rtsplays.com/data/promo_open_log.php?action=stats&secret=__probe_wrong__"
-          probe "https://rtsplays.com/data/promo_toggle.php?k=__probe_wrong__&action=status"
-          probe "https://rtsplays.com/data/promo_toggle.php?secret=__probe_wrong__&action=status"
-          probe "https://rtsplays.com/data/promo_admin.html"
-          probe "https://rtsplays.com/data/verify.php"
-          probe "https://rtsplays.com/data/gate.php"
-          probe "https://rtsplays.com/data/cricfy_codec.php"
-          probe "https://rtsplays.com/data/promo_rewrite.php"
-          probe "https://rtsplays.com/webhook.php"
-          probe "https://rtsplays.com/check.php"
-          probe "https://rtsplays.com/npeon_v3.php"
-          probe "https://rtsplays.com/health.php"
+          probe "$BASE_URL/data/promo_open_log.php?action=stats&secret=__probe_wrong__"
+          probe "$BASE_URL/data/promo_toggle.php?k=__probe_wrong__&action=status"
+          probe "$BASE_URL/data/promo_toggle.php?secret=__probe_wrong__&action=status"
+          probe "$BASE_URL/data/promo_admin.html"
+          probe "$BASE_URL/data/switch_app.json"
+          probe "$BASE_URL/data/verify.php"
+          probe "$BASE_URL/data/gate.php"
+          probe "$BASE_URL/data/cricfy_codec.php"
+          probe "$BASE_URL/data/promo_rewrite.php"
+          probe "$BASE_URL/webhook.php"
+          probe "$BASE_URL/check.php"
+          probe "$BASE_URL/npeon_v3.php"
+          probe "$BASE_URL/health.php"
 
       - name: আপলোডের আগে পুরনো ফাইল backup (artifact)
         if: inputs.mode == 'upload'
         run: |
           mkdir -p backup-live
-          for f in promo_admin.html promo_toggle.php promo_rewrite.php; do
-            curl -sS -m 20 -o "backup-live/$f" "https://rtsplays.com/data/$f" || true
+          for f in promo_admin.html promo_toggle.php promo_rewrite.php switch_app.json; do
+            curl -sS -m 20 -o "backup-live/$f" "$BASE_URL/data/$f" || true
           done
           ls -la backup-live
 
@@ -107,18 +125,27 @@ jobs:
         if: inputs.mode == 'upload'
         run: |
           if [ "$HAS_FTP_HOST" != "true" ] || [ "$HAS_FTP_USER" != "true" ] || [ "$HAS_FTP_PASSWORD" != "true" ]; then
-            echo "::error::FTP secret পাওয়া যায়নি। Repo Settings > Secrets and variables > Actions-এ FTP_HOST, FTP_USER, FTP_PASSWORD যোগ করে আবার run করো।"
+            echo "::error::FTP secret পাওয়া যায়নি। Repo Settings > Secrets and variables > Actions-এ FTP_HOST, FTP_USER, FTP_PASSWORD যোগ করে আবার run করো। (টার্গেট ডোমেইনের hosting account-এর credentials দাও)"
             exit 1
           fi
           dir=$(echo "$FTP_REMOTE_DIR" | sed 's:^/*::; s:/*$::')
-          echo "Target: ftp://$FTP_HOST/$dir/"
-          for f in promo_admin.html promo_open_log.php promo_toggle.php; do
-            echo "Uploading $f ..."
+          echo "Target: ftp://$FTP_HOST/$dir/  (domain: $TARGET_DOMAIN)"
+          files="promo_admin.html promo_open_log.php promo_toggle.php"
+          if [ "$TARGET_DOMAIN" = "infobd.buzz" ]; then
+            # খালি সার্ভারে switch_app.json seed (promo_on: false) দরকার
+            printf '{"app_version":"999","promo_on":false}\n' > switch_seed.json
+            files="$files switch_seed.json"
+          fi
+          for f in $files; do
+            src="rtsplays/data/$f"
+            remote_name="$f"
+            if [ "$f" = "switch_seed.json" ]; then src="switch_seed.json"; remote_name="switch_app.json"; fi
+            echo "Uploading $f -> $remote_name ..."
             ok=""
             # প্রথমে FTPS (explicit TLS), না হলে plain FTP
-            if curl -sS --ssl --ftp-create-dirs -m 60 -T "rtsplays/data/$f" -u "$FTP_USER:$FTP_PASSWORD" "ftps://$FTP_HOST/$dir/$f"; then
+            if curl -sS --ssl --ftp-create-dirs -m 60 -T "$src" -u "$FTP_USER:$FTP_PASSWORD" "ftps://$FTP_HOST/$dir/$remote_name"; then
               ok="ftps"
-            elif curl -sS --ftp-create-dirs -m 60 -T "rtsplays/data/$f" -u "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$dir/$f"; then
+            elif curl -sS --ftp-create-dirs -m 60 -T "$src" -u "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$dir/$remote_name"; then
               ok="ftp"
             fi
             if [ -z "$ok" ]; then
@@ -132,10 +159,10 @@ jobs:
         if: inputs.mode == 'upload'
         run: |
           echo "--- promo_open_log.php (ভুল secret) আশা করি HTTP 401 JSON, 404 নয় ---"
-          curl -sS -m 20 -w "\nHTTP:%{http_code}\n" "https://rtsplays.com/data/promo_open_log.php?action=stats&secret=__probe_wrong__" || true
+          curl -sS -m 20 -w "\nHTTP:%{http_code}\n" "$BASE_URL/data/promo_open_log.php?action=stats&secret=__probe_wrong__" || true
           echo "--- promo_admin.html নতুন ভার্সন? ---"
-          if curl -sS -m 20 "https://rtsplays.com/data/promo_admin.html" | grep -qi "Open Tracking"; then
-            echo "VERIFIED: promo_admin.html updated (Open Tracking found)"
+          if curl -sS -m 20 "$BASE_URL/data/promo_admin.html" | grep -qi "Open Tracking"; then
+            echo "VERIFIED: promo_admin.html updated (Open Tracking found) on $TARGET_DOMAIN"
           else
             echo "::error::promo_admin.html-এ Open Tracking মেলেনি - হয়তো ভিন্ন ফোল্ডারে আপলোড হয়েছে (ftp_remote_dir চেক করো)"
             exit 1
