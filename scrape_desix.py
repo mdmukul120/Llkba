@@ -1,8 +1,9 @@
 """One-time scraper for desix.to MP4/video links -> Mukul virul link catalog.
 
 Run by .github/workflows/scrape_desix.yml (or locally with `python scrape_desix.py`).
-It reads the existing catalog embedded in index.html, scrapes the homepage and
-each video's embed page for direct MP4 URLs, and prepends the new entries.
+It reads the existing catalog embedded in index.html, verifies each video's
+MP4 through its embed page, and prepends entries with stable embed URLs.
+Short-lived MP4 tokens are deliberately never saved to the catalog.
 """
 
 from __future__ import annotations
@@ -42,9 +43,9 @@ SESSION = requests.Session()
 SESSION.headers.update(HEADERS)
 
 MP4_PATTERNS = [
-    # Absolute or protocol-relative mp4 URLs in HTML / JS / player config
-    re.compile(r'https?(?::|\\:)\\?/\\?/[^\s"\'<>()\\]+\.mp4(?:/)?(?:\?[^\s"\'<>()\\]*)?', re.I),
-    re.compile(r'(?<!https?:)//[^\s"\'<>()\\]+\.mp4(?:/)?(?:\?[^\s"\'<>()\\]*)?', re.I),
+    # unescape() normalizes escaped slashes before this expression runs.
+    # Optional scheme also handles protocol-relative //host/file.mp4 URLs.
+    re.compile(r"(?:https?:)?//[^\s\"'<>()\\]+?\.mp4(?:/)?(?:\?[^\s\"'<>()\\]*)?", re.I),
 ]
 
 VIDEO_LINK_RE = re.compile(r"/video/[^/\"'#?]+/?", re.I)
@@ -54,6 +55,7 @@ SHOT_ID_RE = re.compile(r"/videos_screenshots/\d+/(\d+)/", re.I)
 
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\((https?://[^)\s]+)\)")
 MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\((https?://[^)\s]+)\)")
+MD_VIDEO_URL_RE = re.compile(r"https?://[^\s\"'<>()]+/video/[^\s\"'<>()]+", re.I)
 
 
 def fetch(url: str) -> str | None:
@@ -79,7 +81,7 @@ def fetch(url: str) -> str | None:
 
 def unescape(text: str) -> str:
     text = html_lib.unescape(text)
-    text = text.replace("\\/", "/").replace("\\u0026", "&").replace("&amp;", "&")
+    text = text.replace("\\/", "/").replace("\\:", ":").replace("\\u0026", "&").replace("&amp;", "&")
     return text
 
 
@@ -129,6 +131,24 @@ def parse_homepage(markup: str) -> list[dict]:
         title = clean_title(title)
         if page_url not in found or (image and not found[page_url]["image"]):
             found[page_url] = {"pageUrl": page_url, "title": title, "image": image}
+    if not found:
+        # r.jina.ai returns Markdown instead of HTML when the direct request is blocked.
+        for match in MD_VIDEO_URL_RE.finditer(markup):
+            href = match.group(0)
+            if not VIDEO_LINK_RE.search(href):
+                continue
+            page_url = urljoin(BASE_URL, href.split("#")[0])
+            parsed = urlparse(page_url)
+            if parsed.netloc.lower() not in ("desix.to", "www.desix.to"):
+                continue
+            prefix = markup[max(0, match.start() - 1000):match.start()]
+            images = list(MD_IMAGE_RE.finditer(prefix))
+            image = images[-1].group(2) if images else None
+            found[page_url] = {
+                "pageUrl": page_url,
+                "title": "Video",
+                "image": image,
+            }
     return list(found.values())
 
 
@@ -161,7 +181,8 @@ def scrape_video(entry: dict) -> dict | None:
     if image and image.startswith("/"):
         image = urljoin(BASE_URL, image)
 
-    # Prefer the direct MP4 in the page itself; otherwise use the /embed/<id>/ player page.
+    # Verify that a playable MP4 exists, but save only the stable embed URL.
+    # DesiX rotates v-acctoken, so storing a direct MP4 URL makes it expire.
     mp4 = extract_mp4(page_html, page_url)
     match = (
         EMBED_ID_RE.search(page_html)
@@ -169,8 +190,8 @@ def scrape_video(entry: dict) -> dict | None:
         or SHOT_ID_RE.search(image or "")
         or SHOT_ID_RE.search(entry.get("image") or "")
     )
-    if not mp4 and match:
-        embed_url = urljoin(BASE_URL, f"/embed/{match.group(1)}/")
+    embed_url = urljoin(BASE_URL, f"/embed/{match.group(1)}/") if match else None
+    if not mp4 and embed_url:
         embed_html = fetch(embed_url)
         mp4 = extract_mp4(embed_html or "", embed_url)
         if embed_html and not image:
@@ -179,12 +200,16 @@ def scrape_video(entry: dict) -> dict | None:
     if not mp4:
         print(f"  [-] no mp4 for {page_url}", flush=True)
         return None
+    if not embed_url:
+        print(f"  [-] no stable embed URL for {page_url}", flush=True)
+        return None
 
-    print(f"  [+] {title[:60]} -> {mp4[:95]}...", flush=True)
+    print(f"  [+] {title[:60]} -> {embed_url}", flush=True)
     return {
         "title": title,
         "image": image or "",
-        "link": mp4,
+        "link": embed_url,
+        "embedUrl": embed_url,
         "pageUrl": page_url,
         "source": "desix",
         "createdAt": datetime.now(timezone.utc).isoformat(),
@@ -230,10 +255,13 @@ def main() -> int:
         return 0
 
     lowest_order = min((int(v.get("order", 0)) for v in catalog), default=-100)
+    scraped_at = datetime.now(timezone.utc).isoformat()
     for i, item in enumerate(scraped):
-        item["order"] = lowest_order - 1 - i
+        # All new items share a timestamp; ascending order keeps homepage order.
+        item["createdAt"] = scraped_at
+        item["order"] = lowest_order - len(scraped) + i
     # Homepage order preserved: first scraped video ends up at the very top.
-    new_catalog = list(reversed(scraped)) + catalog
+    new_catalog = scraped + catalog
 
     payload = json.dumps(new_catalog, ensure_ascii=False, separators=(",", ":"))
     updated = original[: match.start(2)] + payload + original[match.end(2) :]
