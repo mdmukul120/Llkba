@@ -1,0 +1,6 @@
+# মডেল উদাহরণের জন্য আলাদা requirements
+# (তোমার মূল প্রজেক্টের requirements.txt-এর সঙ্গে মেশাবে না)
+transformers>=4.40
+huggingface_hub>=0.23
+torch>=2.0
+# Colab-এ এগুলো আগেই দেওয়া থাকে; local PC-তে pip install -r requirements.txt চালালেই হবে
